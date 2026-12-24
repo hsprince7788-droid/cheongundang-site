@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="청운당 사주명리 상담 신청 — 상품 선택부터 접수 정보, 개인정보 동의, 결제 안내까지 한 페이지에서 진행합니다.">
+<title>상담 신청 | 청운당 사주명리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0908;--panel:#161310;--panel2:#1d1913;--gold:#c9a45c;--gold2:#e8c987;--pale:#f0dfb8;--line:rgba(201,164,92,.3);--soft:rgba(201,164,92,.16);--ink:#efe7d6;--muted:#b8ab90;--faint:#8d8168;--serif:"Noto Serif KR",serif;--sans:"Noto Sans KR",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(201,164,92,.14),transparent 60%),var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:34px 20px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:44px}
+.seal{display:flex;align-items:center;gap:13px;color:inherit;text-decoration:none}
+.seal-box{width:48px;height:48px;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:14px;color:var(--gold2);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px var(--soft)}
+.seal-text{font-size:12px;letter-spacing:.38em;color:var(--pale);font-weight:500}
+.home{color:var(--muted);font-size:14px;text-decoration:none;border-bottom:1px solid var(--soft);padding-bottom:2px}
+.kicker{font-size:12px;letter-spacing:.42em;color:var(--gold);font-weight:500;margin-bottom:16px}
+h1{font-family:var(--serif);font-size:clamp(34px,7vw,54px);line-height:1.3;font-weight:900}
+h1 em{font-style:normal;color:var(--gold2)}
+.lede{margin-top:18px;color:var(--muted);font-size:16.5px;max-width:680px}
+.lede b{color:var(--pale);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:38px 0 26px}
+.step{border:1px solid var(--soft);padding:13px 12px;color:var(--faint);font-size:13px;text-align:center;background:rgba(22,19,16,.72)}
+.step b{display:block;font-family:var(--serif);font-size:15px;color:var(--muted);margin-bottom:2px}
+.step.on{border-color:var(--gold);color:var(--pale);background:rgba(201,164,92,.09)}
+.step.on b{color:var(--gold2)}
+.panel{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel) 58%);padding:clamp(24px,5vw,44px)}
+.panel h2{font-family:var(--serif);font-size:clamp(24px,4.6vw,32px);line-height:1.4;margin-bottom:10px}
+.panel .sub{color:var(--muted);font-size:15px;margin-bottom:28px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.product{position:relative;text-align:left;border:1px solid var(--soft);background:rgba(10,9,8,.42);color:var(--ink);padding:22px;cursor:pointer;font-family:var(--sans);min-height:150px}
+.product:hover{border-color:var(--gold)}
+.product.sel{border-color:var(--gold2);background:rgba(201,164,92,.1);box-shadow:inset 0 0 0 1px var(--gold)}
+.product .glyph{position:absolute;right:14px;top:8px;font-family:var(--serif);font-size:42px;font-weight:900;color:rgba(201,164,92,.13)}
+.product h3{font-family:var(--serif);font-size:21px;line-height:1.4;padding-right:48px}
+.product p{color:var(--muted);font-size:14px;margin-top:8px}
+.product .price{font-family:var(--serif);font-size:25px;font-weight:900;color:var(--gold2);margin-top:16px}
+.product .price span{font-family:var(--sans);font-size:12.5px;font-weight:300;color:var(--faint);margin-left:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:500;color:var(--pale)}
+label .req{color:var(--gold2)}
+label .opt{color:var(--faint);font-weight:300;font-size:12.5px}
+input,select,textarea{width:100%;border:1px solid var(--soft);background:#0d0b09;color:var(--ink);padding:14px 15px;font:400 16px var(--sans);border-radius:0;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(201,164,92,.13)}
+textarea{min-height:104px;resize:vertical}
+.hint{font-size:13px;color:var(--faint)}
+.extra{display:none;margin-top:30px;border-top:1px solid var(--soft);padding-top:28px}
+.extra.show{display:block}
+.extra h3{font-family:var(--serif);font-size:21px;color:var(--pale);margin-bottom:6px}
+.extra .sub{margin-bottom:20px}
+.consent{border:1px solid var(--soft);background:rgba(10,9,8,.45);padding:22px;margin-top:8px}
+.consent h3{font-family:var(--serif);font-size:20px;color:var(--pale);margin-bottom:12px}
+.consent ul{margin-left:19px;color:var(--muted);font-size:14.5px}
+.consent li{margin:5px 0}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:20px;cursor:pointer;color:var(--ink);font-size:15px}
+.check input{width:22px;height:22px;flex:0 0 auto;accent-color:#c9a45c;margin-top:3px}
+.summary{white-space:pre-wrap;word-break:break-word;border:1px solid var(--soft);background:#0d0b09;padding:20px;color:#ddd2ba;font-size:14.5px;max-height:420px;overflow:auto}
+.paybox{border:1px solid var(--gold);background:rgba(201,164,92,.08);padding:24px;margin:24px 0}
+.paybox .label{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:500}
+.paybox .amount{font-family:var(--serif);font-size:42px;font-weight:900;color:var(--gold2);line-height:1.25;margin:6px 0}
+.paybox p{color:var(--muted);font-size:14.5px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:13px 26px;border:1px solid transparent;font:500 15.5px var(--sans);cursor:pointer;text-decoration:none;transition:.2s}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;font-weight:700}
+.btn-ghost{border-color:var(--line);color:var(--pale);background:transparent}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.msg{min-height:26px;margin-top:16px;color:var(--gold2);font-size:14px}
+.note{margin-top:24px;color:var(--faint);font-size:13px;text-align:center}
+.tally-embed{border:1px solid var(--line);background:var(--panel);padding:10px}
+.tally-embed iframe{display:block;width:100%;min-height:720px;border:0;background:#fff}
+.tally-actions{display:flex;justify-content:center;margin-top:16px}
+.hidden{display:none!important}
+@media(max-width:680px){.wrap{padding:24px 16px 70px}.steps{grid-template-columns:repeat(2,1fr)}.products,.grid{grid-template-columns:1fr}.product{min-height:0}.actions .btn{width:100%}.top{margin-bottom:34px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <a class="seal" href="index.html"><span class="seal-box">靑雲</span><span class="seal-text">청운당 사주명리</span></a>
+    <a class="home" href="index.html">홈으로</a>
+  </header>
+
+  <p class="kicker">상담 신청</p>
+  <h1>신청은 홈페이지에서,<br><em>한 번에</em> 접수합니다</h1>
+  <p class="lede">상품을 고르고 접수 정보를 입력한 뒤 개인정보 수집에 동의하시면, 결제 안내와 접수 내용이 정리됩니다. <b>결제 후 입금자명과 결제 시각</b>을 함께 보내 주시면 확인 후 제작을 시작합니다.</p>
+
+  <nav class="steps" aria-label="신청 단계">
+    <div class="step on" data-step="1"><b>1단계</b>상품 선택</div>
+    <div class="step" data-step="2"><b>2단계</b>접수 정보</div>
+    <div class="step" data-step="3"><b>3단계</b>개인정보 동의</div>
+    <div class="step" data-step="4"><b>4단계</b>결제 안내</div>
+  </nav>
+
+  <!-- Tally 공개 폼 URL이 확정되면 아래 스크립트의 TALLY_FORM_URL 한 곳만 채우면 이 영역에 폼이 임베드됩니다. -->
+  <section class="tally-embed hidden" id="tallyEmbed" aria-label="상담 신청 폼">
+    <iframe id="tallyFrame" title="청운당 사주명리 상담 신청 폼" loading="lazy"></iframe>
+    <div class="tally-actions"><a class="btn btn-ghost" id="tallyOpen" href="#" target="_blank" rel="noopener">신청 폼 새 창으로 열기</a></div>
+  </section>
+
+  <form id="applyForm" novalidate>
+    <section class="panel" id="panel1">
+      <h2>어떤 상담을 신청하시겠습니까?</h2>
+      <p class="sub">가격과 상담 기간을 먼저 확인해 주세요. 청운당 앱은 준비 중이며, 출시 소식은 채널에서 안내합니다.</p>
+      <div class="products" id="products"></div>
+      <div class="actions"><button class="btn btn-gold" type="button" id="toInfo">접수 정보 입력하기</button></div>
+      <p class="msg" id="msg1" role="status"></p>
+    </section>
+
+    <section class="panel hidden" id="panel2">
+      <h2 id="infoTitle">접수 정보를 입력해 주세요</h2>
+      <p class="sub">모르는 항목은 추정하지 않습니다. 태어난 시간을 모르시면 “모름”을 선택해 주세요.</p>
+      <div class="grid">
+        <div class="field"><label for="name">이름 <span class="req">*</span></label><input id="name" autocomplete="name" placeholder="예: 홍길동"></div>
+        <div class="field"><label for="contact">연락받을 방법 <span class="req">*</span></label><input id="contact" placeholder="카카오 채널 닉네임 / 휴대폰 / 이메일 중 하나"><span class="hint">리포트 발송과 상담 안내에 사용합니다.</span></div>
+        <div class="field"><label for="birth">생년월일 <span class="req">*</span></label><input id="birth" inputmode="numeric" placeholder="예: 1990-01-01"></div>
+        <div class="field"><label for="birthTime">태어난 시간 <span class="req">*</span></label><input id="birthTime" placeholder="예: 오전 9시 30분 / 모름"></div>
+        <div class="field"><label for="calendar">양력 / 음력 <span class="req">*</span></label><select id="calendar"><option value="">선택해 주세요</option><option>양력</option><option>음력</option><option>음력 윤달</option><option>모름</option></select></div>
+        <div class="field"><label for="gender">성별 <span class="req">*</span></label><select id="gender"><option value="">선택해 주세요</option><option>남성</option><option>여성</option></select></div>
+        <div class="field"><label for="job">현재 직업 <span class="req">*</span></label><input id="job" placeholder="예: 회사원 / 자영업 / 학생 / 주부"></div>
+        <div class="field"><label for="question">궁금한 것 1가지 <span class="req">*</span></label><input id="question" placeholder="가장 먼저 확인하고 싶은 고민을 적어 주세요"></div>
+      </div>
+
+      <div class="extra" data-extra="gunghap">
+        <h3>궁합 추가 정보</h3><p class="sub">상대방 정보는 아는 범위까지만 적어 주셔도 됩니다.</p>
+        <div class="grid">
+          <div class="field"><label for="gRelation">관계 유형 *</label><select id="gRelation"><option value="">선택해 주세요</option><option>연애·결혼</option><option>동업·파트너</option><option>부모·자녀</option></select></div>
+          <div class="field"><label for="gStage">관계 기간·단계</label><input id="gStage" placeholder="예: 연애 2년, 결혼 고민 중"></div>
+          <div class="field full"><label for="gPartner">상대방 정보 *</label><textarea id="gPartner" placeholder="이름(닉네임 가능) / 성별 / 생년월일 / 태어난 시간(모르면 모름) / 양력·음력 / 현재 직업"></textarea></div>
+          <div class="field full"><label for="gFriction">자주 부딪히는 지점 <span class="opt">(선택)</span></label><input id="gFriction" placeholder="예: 돈 쓰는 방식, 말투, 연락 빈도"></div>
+        </div>
+      </div>
+
+      <div class="extra" data-extra="jakmyeong">
+        <h3>작명 추가 정보</h3><p class="sub">성씨와 한자는 반드시 필요합니다. 본관·항렬·피할 글자는 선택사항입니다.</p>
+        <div class="grid">
+          <div class="field"><label for="jSurname">아이 성씨와 한자 *</label><input id="jSurname" placeholder="예: 홍 洪"></div>
+          <div class="field"><label for="jSiblings">형제자매</label><input id="jSiblings" placeholder="없으면 없음 / 있으면 이름과 생년월일"></div>
+          <div class="field full"><label for="jParents">부모 정보 *</label><textarea id="jParents" placeholder="아버지 이름·생년월일·태어난 시간·양력/음력&#10;어머니 이름·생년월일·태어난 시간·양력/음력"></textarea></div>
+          <div class="field full"><label for="jOptions">선택사항</label><textarea id="jOptions" placeholder="본관 / 항렬 / 피하고 싶은 이름·글자 / 원하는 이름 느낌"></textarea></div>
+        </div>
+      </div>
+
+      <div class="extra" data-extra="taekil">
+        <h3>택일 추가 정보</h3><p class="sub">가족 행사라면 관련자 전원의 정보를 함께 적어 주세요.</p>
+        <div class="grid">
+          <div class="field"><label for="tPurpose">택일 목적 *</label><select id="tPurpose"><option value="">선택해 주세요</option><option>이사</option><option>계약</option><option>개업·법인설립</option><option>결혼</option><option>출산</option><option>수술·시험·면접</option><option>기타</option></select></div>
+          <div class="field"><label for="tPeriod">가능한 기간 *</label><input id="tPeriod" placeholder="예: 3월 10일~31일, 주말만 가능"></div>
+          <div class="field full"><label for="tPeople">관련자 전원 정보</label><textarea id="tPeople" placeholder="관계 / 이름 / 성별 / 생년월일 / 태어난 시간 / 양력·음력 (인원만큼 줄을 나눠 적어 주세요)"></textarea></div>
+          <div class="field full"><label for="tConditions">피해야 할 날짜·조건 <span class="opt">(선택)</span></label><input id="tConditions" placeholder="예: 특정 날짜 제외, 오전만 가능"></div>
+        </div>
+      </div>
+
+      <div class="extra" data-extra="pungsu">
+        <h3>풍수지리 추가 정보</h3><p class="sub">집·사업장(양택)만 봐드립니다. 묘자리 상담은 다루지 않습니다.</p>
+        <div class="grid">
+          <div class="field"><label for="pTrack">상담 트랙 *</label><select id="pTrack"><option value="">선택해 주세요</option><option>A. 지금 집 가구 배치</option><option>B. 이사 방향·후보지</option><option>C. 상업 공간</option></select></div>
+          <div class="field"><label for="pPlace">주소 또는 동네 *</label><input id="pPlace" placeholder="정밀 분석에는 동·호수·층이 필요합니다"></div>
+          <div class="field"><label for="pShape">공간 형태·크기</label><input id="pShape" placeholder="예: 아파트 32평, 방 3개"></div>
+          <div class="field"><label for="pDirection">거실 창·출입구 방향</label><input id="pDirection" placeholder="예: 거실 창 남향 / 모름"></div>
+          <div class="field full"><label for="pPeople">거주자·대표자 전원 정보</label><textarea id="pPeople" placeholder="이름 / 생년월일 / 태어난 시간 / 양력·음력 / 성별 (인원만큼 줄을 나눠 적어 주세요)"></textarea></div>
+          <div class="field full"><label for="pFiles">평면도·사진</label><input id="pFiles" type="file" accept="image/*,.pdf" multiple><span class="hint">프로토타입에서는 파일이 전송되지 않습니다. 실제 접수 연결 후 업로드됩니다.</span></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" data-back="1">이전</button>
+        <button class="btn btn-gold" type="button" id="toConsent">개인정보 동의로 이동</button>
+      </div>
+      <p class="msg" id="msg2" role="status"></p>
+    </section>
+
+    <section class="panel hidden" id="panel3">
+      <h2>개인정보 수집·이용 동의</h2>
+      <p class="sub">접수 정보는 상담에 필요한 범위에서만 사용합니다.</p>
+      <div class="consent">
+        <h3>수집·이용 안내</h3>
+        <ul>
+          <li><b>목적:</b> 리포트 작성, 상담 진행, 결제 확인, 결과 발송</li>
+          <li><b>항목:</b> 이름, 연락받을 방법, 생년월일, 태어난 시간, 양력·음력, 성별, 현재 직업, 궁금한 것, 상품별 추가 정보와 첨부 자료</li>
+          <li><b>보유 기간:</b> 상담 종료 후 삭제합니다.</li>
+          <li><b>동의 거부:</b> 동의하지 않으시면 접수가 어렵습니다.</li>
+          <li>신청 접수·저장과 알림을 위해 Tally에 개인정보 처리를 위탁합니다. 자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--gold2)">개인정보처리방침</a>을 확인해 주세요.</li>
+        </ul>
+        <label class="check"><input type="checkbox" id="agree"><span>위 내용을 확인했고 개인정보 수집·이용에 동의합니다. <b>(필수)</b></span></label>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" data-back="2">이전</button>
+        <button class="btn btn-gold" type="button" id="toPay">결제 안내 확인하기</button>
+      </div>
+      <p class="msg" id="msg3" role="status"></p>
+    </section>
+
+    <section class="panel hidden" id="panel4">
+      <h2>결제와 접수 마무리</h2>
+      <p class="sub">아래 접수 내용을 복사해 보관하신 뒤 결제해 주세요. 결제 후 카카오 채널에 접수 내용과 입금자명·결제 시각을 보내 주시면 확인 후 제작을 시작합니다.</p>
+      <div class="paybox">
+        <div class="label" id="payProduct">선택 상품</div>
+        <div class="amount" id="payAmount">-</div>
+        <p id="payPeriod"></p>
+      </div>
+      <div class="grid" style="margin-bottom:22px">
+        <div class="field"><label for="depositor">입금자명</label><input id="depositor" placeholder="결제하실 이름"></div>
+        <div class="field"><label for="payTime">결제 시각</label><input id="payTime" placeholder="결제 후 예: 오늘 오후 2시 30분"></div>
+      </div>
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <div class="actions">
+        <button class="btn btn-ghost" type="button" data-back="3">이전</button>
+        <button class="btn btn-ghost" type="button" id="copyBtn">접수 내용 복사하기</button>
+        <a class="btn btn-gold" id="payLink" href="#" target="_blank" rel="noopener">카카오페이로 결제하기</a>
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_vBxcDX" target="_blank" rel="noopener">카카오 채널로 보내기</a>
+      </div>
+      <p class="msg" id="msg4" role="status"></p>
+      <p class="note">상담 시간은 평일 오전 10시–오후 8시입니다. 결제 확인 전에는 제작을 시작하지 않으며, 상담 기간 만료일은 결제·발송 확인 시 안내합니다.</p>
+    </section>
+  </form>
+  <p class="note" id="prototypeNotice">로컬 프로토타입입니다. Tally 공개 폼 URL이 연결되기 전에는 입력 내용이 자동으로 저장되지 않습니다.</p>
+</main>
+<script>
+// 공개 URL 확정 후 이 한 곳만 채우세요. 예: "https://tally.so/r/xxxxxx"
+// 비어 있으면 아래 로컬 프로토타입 폼과 안내가 그대로 보입니다.
+const TALLY_FORM_URL="https://tally.so/r/laRvxB";
+const PRODUCTS=[
+ {id:'summary',glyph:'要約',name:'요약운세',desc:'원국표·오행·십성 분석과 채팅 상담',price:2900,period:'결제 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF55aa02520'},
+ {id:'jakmyeong',glyph:'作名',name:'작명 상담',desc:'이름 후보 5개와 가족 궁합 교차분석',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
+ {id:'gunghap',glyph:'宮合',name:'궁합 상담',desc:'두 사람의 구조와 관계 운영 매뉴얼',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
+ {id:'taekil',glyph:'擇日',name:'택일 상담',desc:'가족 전원 사주와 손 없는 날 후보 비교',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
+ {id:'pungsu',glyph:'風水',name:'풍수지리 상담',desc:'집·사업장의 방향과 공간 배치 분석',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
+ {id:'deep',glyph:'深層',name:'심층 리포트 26쪽',desc:'원국부터 대운과 분야별 해석까지 한 권으로',price:15000,period:'결제 확인 후 1개월 무제한 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF51d4c04052'}
+];
+let selected=null;
+const $=id=>document.getElementById(id);
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const productsEl=$('products');
+PRODUCTS.forEach(p=>{
+ const b=document.createElement('button');b.type='button';b.className='product';b.dataset.id=p.id;
+ b.innerHTML=`<span class="glyph">${p.glyph}</span><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${won(p.price)}<span>${p.period}</span></div>`;
+ b.onclick=()=>{selected=p;document.querySelectorAll('.product').forEach(x=>x.classList.toggle('sel',x===b));$('msg1').textContent='';};
+ productsEl.appendChild(b);
+});
+function show(n){
+ [1,2,3,4].forEach(i=>$('panel'+i).classList.toggle('hidden',i!==n));
+ document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(+b.dataset.back));
+$('toInfo').onclick=()=>{
+ if(!selected){$('msg1').textContent='상품을 먼저 선택해 주세요.';return;}
+ $('infoTitle').textContent=selected.name+' 접수 정보를 입력해 주세요';
+ document.querySelectorAll('.extra').forEach(e=>e.classList.toggle('show',e.dataset.extra===selected.id));
+ show(2);
+};
+const requiredByProduct={
+ gunghap:[['gRelation','관계 유형'],['gPartner','상대방 정보']],
+ jakmyeong:[['jSurname','아이 성씨와 한자'],['jParents','부모 정보']],
+ taekil:[['tPurpose','택일 목적'],['tPeriod','가능한 기간']],
+ pungsu:[['pTrack','상담 트랙'],['pPlace','주소 또는 동네']]
+};
+function validateInfo(){
+ const base=[['name','이름'],['contact','연락받을 방법'],['birth','생년월일'],['birthTime','태어난 시간'],['calendar','양력/음력'],['gender','성별'],['job','현재 직업'],['question','궁금한 것 1가지']];
+ const req=base.concat(requiredByProduct[selected.id]||[]);
+ for(const [id,label] of req){if(!$(id).value.trim()){$(id).focus();return label+' 항목을 입력해 주세요.';}}
+ return '';
+}
+$('toConsent').onclick=()=>{const e=validateInfo();if(e){$('msg2').textContent=e;return;}$('msg2').textContent='';show(3);};
+const extraFields={
+ gunghap:[['gRelation','관계 유형'],['gStage','관계 기간·단계'],['gPartner','상대방 정보'],['gFriction','자주 부딪히는 지점']],
+ jakmyeong:[['jSurname','아이 성씨와 한자'],['jSiblings','형제자매'],['jParents','부모 정보'],['jOptions','선택사항']],
+ taekil:[['tPurpose','택일 목적'],['tPeriod','가능한 기간'],['tPeople','관련자 전원 정보'],['tConditions','피해야 할 날짜·조건']],
+ pungsu:[['pTrack','상담 트랙'],['pPlace','주소 또는 동네'],['pShape','공간 형태·크기'],['pDirection','거실 창·출입구 방향'],['pPeople','거주자·대표자 전원 정보']]
+};
+function buildSummary(){
+ const lines=[
+  '[청운당 상담 신청]',
+  '상품: '+selected.name+' ('+won(selected.price)+', '+selected.period+')',
+  '이름: '+$('name').value.trim(),
+  '연락받을 방법: '+$('contact').value.trim(),
+  '생년월일: '+$('birth').value.trim(),
+  '태어난 시간: '+$('birthTime').value.trim(),
+  '양력/음력: '+$('calendar').value,
+  '성별: '+$('gender').value,
+  '현재 직업: '+$('job').value.trim(),
+  '궁금한 것 1가지: '+$('question').value.trim()
+ ];
+ (extraFields[selected.id]||[]).forEach(([id,label])=>{const v=$(id).value.trim();if(v)lines.push(label+': '+v);});
+ if(selected.id==='pungsu'){
+   const files=[...$('pFiles').files].map(f=>f.name);
+   lines.push('첨부 예정 파일: '+(files.length?files.join(', '):'없음'));
+ }
+ lines.push('개인정보 수집·이용 동의: 동의함');
+ if($('depositor').value.trim())lines.push('입금자명: '+$('depositor').value.trim());
+ if($('payTime').value.trim())lines.push('결제 시각: '+$('payTime').value.trim());
+ return lines.join('\n');
+}
+function refreshPay(){
+ $('payProduct').textContent=selected.name;
+ $('payAmount').textContent=won(selected.price);
+ $('payPeriod').textContent=selected.period+' · 상담 시간 평일 오전 10시–오후 8시';
+ $('payLink').href=selected.pay;
+ $('payLink').textContent='카카오페이로 '+won(selected.price)+' 결제하기';
+ $('summary').textContent=buildSummary();
+}
+$('toPay').onclick=()=>{
+ if(!$('agree').checked){$('msg3').textContent='개인정보 수집·이용 동의가 필요합니다.';return;}
+ $('msg3').textContent='';refreshPay();show(4);
+};
+['depositor','payTime'].forEach(id=>$(id).addEventListener('input',()=>{if(selected)$('summary').textContent=buildSummary();}));
+$('copyBtn').onclick=async()=>{
+ const text=buildSummary();
+ try{await navigator.clipboard.writeText(text);$('msg4').textContent='접수 내용을 복사했습니다.';}
+ catch(e){
+   const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+   document.execCommand('copy');ta.remove();$('msg4').textContent='접수 내용을 복사했습니다.';
+ }
+};
+(function initTally(){
+ const url=TALLY_FORM_URL.trim();
+ if(!url)return;
+ if(!url.startsWith('https://tally.so/')){console.warn('TALLY_FORM_URL은 https://tally.so/ 주소여야 합니다.');return;}
+ $('tallyFrame').src=url;
+ $('tallyOpen').href=url;
+ $('tallyEmbed').classList.remove('hidden');
+ $('applyForm').classList.add('hidden');
+ document.querySelector('.steps').classList.add('hidden');
+ $('prototypeNotice').textContent='신청 내용은 Tally를 통해 접수됩니다. 결제 후 입금자명과 결제 시각을 함께 남겨 주세요.';
+})();
+</script>
+</body>
+</html>
