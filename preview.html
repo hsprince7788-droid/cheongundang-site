@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="청운당 사주명리 무료 미리보기 — 생년월일과 태어난 시간으로 원국표, 오행 분포, 일주 키워드를 먼저 확인하세요." />
+<link rel="icon" href="data:," />
+<title>무료 사주 미리보기 | 청운당 사주명리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0908; --bg2:#111009; --panel:#161310; --panel2:#1c1812;
+    --gold:#c9a45c; --gold-bright:#e8c987; --gold-pale:#f0dfb8; --gold-dim:#8a7142;
+    --line:rgba(201,164,92,.28); --line-soft:rgba(201,164,92,.15);
+    --ink:#efe7d6; --muted:#b8ab90; --faint:#8d8168; --danger:#e2a49a;
+    --serif:"Noto Serif KR",serif; --sans:"Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:radial-gradient(circle at 82% 0%,rgba(201,164,92,.13),transparent 34rem),var(--bg);
+    color:var(--ink);font-family:var(--sans);line-height:1.75;font-weight:300;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--gold);color:#141005}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0}
+  .seal{display:inline-flex;align-items:center;gap:14px}
+  .seal-box{width:52px;height:52px;border:1px solid var(--gold);display:grid;place-items:center;
+    font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold-bright);letter-spacing:.1em;
+    background:rgba(10,9,8,.55);box-shadow:inset 0 0 0 3px rgba(10,9,8,.8),inset 0 0 0 4px var(--line)}
+  .seal-text{font-size:12px;letter-spacing:.42em;color:var(--gold-pale);font-weight:500}
+  .home{color:var(--muted);font-size:14px;border-bottom:1px solid var(--line-soft);padding-bottom:2px}
+  .home:hover{color:var(--gold-bright)}
+  .hero{padding:54px 0 64px;max-width:820px}
+  .kicker{font-size:12px;letter-spacing:.44em;color:var(--gold);font-weight:500;margin-bottom:18px}
+  h1,h2,h3{font-family:var(--serif)}
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.28;font-weight:700}
+  h1 em,h2 em{font-style:normal;color:var(--gold-bright)}
+  .lede{margin-top:24px;color:var(--muted);font-size:17px;line-height:1.95;max-width:700px}
+  .lede b{color:var(--gold-pale);font-weight:500}
+  .layout{display:grid;grid-template-columns:.82fr 1.18fr;gap:24px;align-items:start;padding-bottom:96px}
+  .panel{border:1px solid var(--line-soft);background:linear-gradient(160deg,var(--panel2),var(--panel) 58%);padding:38px}
+  .panel.gold{border-color:var(--line)}
+  .panel h2{font-size:27px;line-height:1.45}
+  .panel .sub{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.9}
+  form{margin-top:30px}
+  .field{margin-bottom:22px}
+  label{display:block;font-size:13px;letter-spacing:.08em;color:var(--gold-pale);font-weight:500;margin-bottom:9px}
+  input[type="date"],input[type="time"]{width:100%;min-height:56px;border:1px solid var(--line);background:rgba(0,0,0,.32);
+    color:var(--ink);font:400 17px var(--sans);padding:13px 15px;color-scheme:dark;outline:none}
+  input:focus{border-color:var(--gold-bright);box-shadow:0 0 0 3px rgba(201,164,92,.14)}
+  input:disabled{opacity:.42}
+  .check{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--muted);font-size:14px;cursor:pointer;letter-spacing:0}
+  .check input{width:18px;height:18px;accent-color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;
+    font-size:16px;font-weight:500;letter-spacing:.04em;transition:transform .2s,background .2s,color .2s,border-color .2s;
+    cursor:pointer;border:1px solid transparent;font-family:var(--sans);text-align:center}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1a1206;font-weight:700}
+  .btn-gold:hover{transform:translateY(-2px);background:linear-gradient(180deg,#f2d69c,var(--gold-bright))}
+  .btn-ghost{border-color:var(--line);color:var(--gold-pale);background:rgba(10,9,8,.45)}
+  .btn-ghost:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .submit{width:100%;margin-top:4px}
+  .privacy,.accuracy{margin-top:22px;border-top:1px solid var(--line-soft);padding-top:20px;color:var(--faint);font-size:13px;line-height:1.9}
+  .privacy b,.accuracy b{color:var(--muted);font-weight:500}
+  .error{display:none;margin-top:18px;border:1px solid rgba(226,164,154,.45);background:rgba(226,164,154,.07);
+    color:var(--danger);padding:14px 16px;font-size:14px}
+  .error.show{display:block}
+  .empty{min-height:430px;display:grid;place-items:center;text-align:center;border:1px dashed var(--line-soft);padding:44px 30px}
+  .empty .glyph{font-family:var(--serif);font-size:72px;font-weight:900;color:rgba(201,164,92,.18);line-height:1}
+  .empty h2{margin-top:22px}
+  .empty p{margin:14px auto 0;max-width:460px;color:var(--muted);font-size:15px;line-height:1.95}
+  .result{display:none}
+  .result.show{display:block}
+  .result-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid var(--line-soft);padding-bottom:24px}
+  .result-head .basis{color:var(--faint);font-size:13px;text-align:right;line-height:1.8}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+  .pillar{border:1px solid var(--line-soft);background:rgba(0,0,0,.24);padding:22px 10px;text-align:center;min-width:0}
+  .pillar.day{border-color:var(--gold);background:rgba(201,164,92,.08)}
+  .pillar .label{font-size:12px;letter-spacing:.28em;color:var(--faint);font-weight:500}
+  .pillar .char{font-family:var(--serif);font-size:clamp(34px,5vw,48px);font-weight:900;line-height:1.25;color:var(--gold-pale);margin-top:10px}
+  .pillar .reading{font-size:14px;color:var(--muted)}
+  .pillar .element{margin-top:10px;font-size:12.5px;color:var(--gold)}
+  .section-title{font-size:21px;margin:38px 0 18px}
+  .elements{display:grid;gap:12px}
+  .element-row{display:grid;grid-template-columns:58px 1fr 42px;align-items:center;gap:14px}
+  .element-name{font-family:var(--serif);font-weight:700;color:var(--gold-pale)}
+  .bar{height:12px;background:rgba(255,255,255,.055);border:1px solid var(--line-soft);overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-dim),var(--gold-bright));transition:width .55s ease}
+  .count{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .note{margin-top:14px;color:var(--faint);font-size:12.5px;line-height:1.85}
+  .keywords{display:flex;flex-wrap:wrap;gap:9px}
+  .keyword{border:1px solid var(--line-soft);background:rgba(201,164,92,.05);color:var(--gold-pale);padding:8px 14px;font-size:14px}
+  .day-summary{margin-top:18px;color:var(--muted);font-size:15px;line-height:1.95}
+  .day-summary b{color:var(--ink);font-weight:500}
+  .locked{position:relative;margin-top:38px;border:1px solid var(--line);overflow:hidden;background:rgba(0,0,0,.28)}
+  .locked-inner{padding:30px;filter:blur(5px);opacity:.48;user-select:none;pointer-events:none}
+  .locked-inner h3{font-size:22px;margin-bottom:16px}
+  .locked-line{height:13px;background:rgba(240,223,184,.32);margin:13px 0}
+  .locked-line:nth-child(3){width:88%}.locked-line:nth-child(4){width:96%}.locked-line:nth-child(5){width:72%}
+  .lock-cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;
+    background:linear-gradient(180deg,rgba(10,9,8,.18),rgba(10,9,8,.88))}
+  .lock-mark{width:52px;height:52px;margin:0 auto 16px;border:1px solid var(--gold);display:grid;place-items:center;
+    font-family:var(--serif);font-size:24px;color:var(--gold-bright);background:rgba(10,9,8,.72)}
+  .lock-cover h3{font-size:24px;line-height:1.5}
+  .lock-cover p{margin:10px auto 22px;max-width:520px;color:var(--muted);font-size:14.5px;line-height:1.9}
+  .lock-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+  .lock-list span{border:1px solid var(--line-soft);padding:6px 11px;color:var(--gold-pale);font-size:12.5px;background:rgba(10,9,8,.55)}
+  footer{border-top:1px solid var(--line-soft);background:var(--bg2);padding:44px 0 64px;text-align:center}
+  .f-brand{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.3em;color:var(--gold-pale)}
+  .f-sub{margin-top:12px;color:var(--faint);font-size:13.5px;line-height:1.9}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .hero{padding-top:34px}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px}
+    .panel{padding:30px 22px}
+    .pillars{grid-template-columns:repeat(2,1fr)}
+    .result-head{display:block}
+    .result-head .basis{text-align:left;margin-top:12px}
+    .seal-text{letter-spacing:.28em}
+    .btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar span{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="seal" href="index.html" aria-label="청운당 사주명리 홈">
+      <span class="seal-box">靑雲<br>堂</span>
+      <span class="seal-text">사주명리 상담실</span>
+    </a>
+    <a class="home" href="index.html">홈으로</a>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">무료 미리보기</p>
+    <h1>결제 전에, 내 사주의<br><em>뼈대부터</em> 확인하세요</h1>
+    <p class="lede">양력 생년월일과 태어난 시간을 입력하면 <b>원국표·오행 분포·일주 키워드</b>를 바로 보여드립니다. 십성과 용신, 대운과 2027년 흐름을 읽는 본격 해석은 요약운세 리포트에서 이어집니다.</p>
+  </section>
+
+  <main class="layout">
+    <section class="panel gold" aria-labelledby="input-title">
+      <h2 id="input-title">생년월일 입력</h2>
+      <p class="sub">미리보기는 <b>양력 날짜</b> 기준입니다. 음력 생일이신 분은 양력으로 변환한 날짜를 입력해 주세요.</p>
+
+      <form id="previewForm" novalidate>
+        <div class="field">
+          <label for="birthDate">양력 생년월일</label>
+          <input id="birthDate" name="birthDate" type="date" min="1900-01-01" max="2100-12-31" required>
+        </div>
+        <div class="field">
+          <label for="birthTime">태어난 시간</label>
+          <input id="birthTime" name="birthTime" type="time" step="60">
+          <label class="check" for="unknownTime">
+            <input id="unknownTime" type="checkbox">
+            태어난 시간을 모릅니다
+          </label>
+        </div>
+        <button class="btn btn-gold submit" type="submit">무료로 원국 확인하기</button>
+        <div class="error" id="formError" role="alert"></div>
+      </form>
+
+      <p class="privacy"><b>입력 정보는 서버로 전송하거나 저장하지 않습니다.</b> 계산은 현재 브라우저 안에서만 이루어집니다.</p>
+      <p class="accuracy"><b>정확도 안내</b><br>
+        한국 표준시(KST)를 기준으로 입춘과 12절기의 천문학적 근사 시각을 계산합니다. 절기 경계에 아주 가까운 출생, 출생지별 시간 보정, 음력·윤달 변환은 이 미리보기에 반영되지 않습니다. 23시 이후 출생은 야자시 기준(다음 날 일주)으로 계산합니다. 정확한 원국 확정은 신청 후 상담 과정에서 다시 확인합니다.
+      </p>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <div class="empty" id="emptyState">
+        <div>
+          <div class="glyph" aria-hidden="true">命</div>
+          <h2>여덟 글자가<br>이 자리에 펼쳐집니다</h2>
+          <p>생년월일을 입력하시면 년주·월주·일주·시주와 오행의 분포, 타고난 중심을 보여주는 일주 키워드를 확인할 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="result" id="result">
+        <div class="result-head">
+          <div>
+            <p class="kicker" style="margin-bottom:8px">무료 결과</p>
+            <h2 id="resultTitle">원국표</h2>
+          </div>
+          <p class="basis" id="resultBasis"></p>
+        </div>
+
+        <div class="pillars" id="pillars"></div>
+        <p class="note" id="pillarNote"></p>
+
+        <h3 class="section-title">오행 분포</h3>
+        <div class="elements" id="elements"></div>
+        <p class="note">천간과 지지의 겉으로 드러난 글자만 센 분포입니다. 지지 안에 숨은 지장간과 계절의 힘까지 반영한 강약 판단은 유료 해석에서 다룹니다.</p>
+
+        <h3 class="section-title">일주 키워드</h3>
+        <div class="keywords" id="keywords"></div>
+        <p class="day-summary" id="daySummary"></p>
+
+        <div class="locked" aria-label="유료 해석 안내">
+          <div class="locked-inner" aria-hidden="true">
+            <h3>본격 해석</h3>
+            <div class="locked-line"></div>
+            <div class="locked-line"></div>
+            <div class="locked-line"></div>
+            <div class="locked-line"></div>
+          </div>
+          <div class="lock-cover">
+            <div>
+              <div class="lock-mark" aria-hidden="true">鍵</div>
+              <h3>구조를 읽는 해석은<br>요약운세에서 열립니다</h3>
+              <p>원국만으로는 좋고 나쁨을 단정할 수 없습니다. 십성의 배치와 오행의 균형, 대운·세운을 함께 읽어야 지금의 선택에 쓸 수 있는 답이 됩니다.</p>
+              <div class="lock-list" aria-label="요약운세 포함 내용">
+                <span>십성·격국</span><span>용신·희신</span><span>대운 흐름</span><span>2027 세운</span><span>월별 운세</span><span>7일 채팅 상담</span>
+              </div>
+              <a class="btn btn-gold" href="apply.html">요약운세 2,900원 신청하기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand">靑雲堂 · 청운당 사주명리</div>
+    <p class="f-sub">무료 미리보기는 원국의 뼈대를 확인하는 참고 자료입니다.<br>건강과 투자는 단정하지 않으며, 중요한 결정은 본인의 판단과 전문가 상담을 함께 고려해 주세요.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // 기존 청운당 만세력 엔진(engine.js)의 핵심 계산 로직을 이 페이지에 옮겼습니다.
+  // 기준: 년주 입춘, 월주 12절기, 일주 JDN 60갑자, 시주 오서둔, 23시 야자시.
+  var STEMS = '갑을병정무기경신임계';
+  var STEMS_H = '甲乙丙丁戊己庚辛壬癸';
+  var BRANCHES = '자축인묘진사오미신유술해';
+  var BRANCHES_H = '子丑寅卯辰巳午未申酉戌亥';
+  var STEM_ELEMENT = ['목','목','화','화','토','토','금','금','수','수'];
+  var BRANCH_ELEMENT = ['수','토','목','목','토','화','화','토','금','금','토','수'];
+  var ELEMENTS = ['목','화','토','금','수'];
+  var ELEMENT_H = { '목':'木', '화':'火', '토':'土', '금':'金', '수':'水' };
+  var JEOLGI = [
+    ['입춘',315,2],['경칩',345,3],['청명',15,4],['입하',45,5],
+    ['망종',75,6],['소서',105,7],['입추',135,8],['백로',165,9],
+    ['한로',195,10],['입동',225,11],['대설',255,0],['소한',285,1]
+  ];
+  var STEM_KEYWORDS = [
+    ['곧게 뻗는 힘','시작과 성장','원칙'],
+    ['유연한 적응','섬세한 감각','관계 속 성장'],
+    ['밝게 드러나는 표현','추진력','존재감'],
+    ['은은한 집중','따뜻한 배려','지속하는 불씨'],
+    ['중심을 잡는 힘','신뢰','현실 감각'],
+    ['품고 기르는 힘','세심한 관리','안정'],
+    ['결단과 절제','기준','다듬어지는 가치'],
+    ['정교한 감각','완성도','섬세한 판단'],
+    ['넓게 흐르는 지혜','변화 대응','큰 그림'],
+    ['깊이 스미는 통찰','차분한 축적','직관']
+  ];
+  var BRANCH_KEYWORDS = [
+    '조용한 시작','차곡차곡 쌓는 힘','새싹 같은 추진','부드러운 확장',
+    '변화 속 중심','활력과 표현','빛나는 존재감','익어 가는 결실',
+    '정리와 수확','정교한 완성','마무리와 책임','깊은 휴식과 준비'
+  ];
+
+  function sunLongitude(dtUtcMs) {
+    var d = new Date(dtUtcMs);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, day = d.getUTCDate();
+    var ut = d.getUTCHours() + d.getUTCMinutes() / 60 + d.getUTCSeconds() / 3600;
+    var dn = 367 * y - Math.floor(7 * (y + Math.floor((m + 9) / 12)) / 4) +
+      Math.floor(275 * m / 9) + day - 730530 + ut / 24;
+    var w = 282.9404 + 4.70935e-5 * dn;
+    var e = 0.016709 - 1.151e-9 * dn;
+    var M = ((356.0470 + 0.9856002585 * dn) % 360 + 360) % 360;
+    var Mr = M * Math.PI / 180;
+    var E = M + (180 / Math.PI) * e * Math.sin(Mr) * (1 + e * Math.cos(Mr));
+    var Er = E * Math.PI / 180;
+    var xv = Math.cos(Er) - e;
+    var yv = Math.sin(Er) * Math.sqrt(1 - e * e);
+    var v = Math.atan2(yv, xv) * 180 / Math.PI;
+    return ((v + w) % 360 + 360) % 360;
+  }
+
+  function angDiff(a, b) {
+    return ((a - b + 180) % 360 + 360) % 360 - 180;
+  }
+
+  function kstMs(y, mo, d, h, mi) {
+    return Date.UTC(y, mo - 1, d, h - 9, mi || 0);
+  }
+
+  function jeolgiTimeMs(year, longitude) {
+    var approxDay = (((longitude + 180) % 360) - 180) / 360 * 365.25;
+    var lo = kstMs(year, 3, 20, 0, 0) + (approxDay - 10) * 86400000;
+    var hi = lo + 20 * 86400000;
+    for (var i = 0; i < 60; i++) {
+      var mid = lo + (hi - lo) / 2;
+      if (angDiff(sunLongitude(mid), longitude) < 0) lo = mid;
+      else hi = mid;
+    }
+    return hi;
+  }
+
+  function jdn(y, m, d) {
+    var a = Math.floor((14 - m) / 12);
+    var yy = y + 4800 - a;
+    var mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy +
+      Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  }
+
+  function pillar(idx) {
+    return [((idx % 10) + 10) % 10, ((idx % 12) + 12) % 12];
+  }
+
+  function calculate(year, month, day, hour, minute, unknownTime) {
+    // 시간을 모르면 절기 판정에 정오를 쓰되, 시주는 표시하지 않습니다.
+    var calcHour = unknownTime ? 12 : hour;
+    var calcMinute = unknownTime ? 0 : minute;
+    var dtMs = kstMs(year, month, day, calcHour, calcMinute);
+    var ipchun = jeolgiTimeMs(year, 315);
+    var sajuYear = dtMs >= ipchun ? year : year - 1;
+    var yearP = pillar(sajuYear - 4);
+
+    var candidates = [];
+    [year - 1, year, year + 1].forEach(function (yy) {
+      JEOLGI.forEach(function (j) {
+        candidates.push({ t: jeolgiTimeMs(yy, j[1]), name: j[0], branch: j[2] });
+      });
+    });
+    candidates.sort(function (a, b) { return a.t - b.t; });
+    var current = null;
+    candidates.forEach(function (c) { if (c.t <= dtMs) current = c; });
+
+    var monthBranch = current.branch;
+    var monthStemStart = {0:2,5:2,1:4,6:4,2:6,7:6,3:8,8:8,4:0,9:0}[yearP[0]];
+    var monthP = [(monthStemStart + ((monthBranch - 2 + 12) % 12)) % 10, monthBranch];
+
+    var dayDate = new Date(Date.UTC(year, month - 1, day));
+    if (!unknownTime && hour >= 23) dayDate.setUTCDate(dayDate.getUTCDate() + 1);
+    var dayIndex = ((jdn(
+      dayDate.getUTCFullYear(),
+      dayDate.getUTCMonth() + 1,
+      dayDate.getUTCDate()
+    ) + 49) % 60 + 60) % 60;
+    var dayP = pillar(dayIndex);
+
+    var hourP = null;
+    if (!unknownTime) {
+      var hourBranch = Math.floor((hour + 1) / 2) % 12;
+      var hourStemStart = {0:0,5:0,1:2,6:2,2:4,7:4,3:6,8:6,4:8,9:8}[dayP[0]];
+      hourP = [(hourStemStart + hourBranch) % 10, hourBranch];
+    }
+
+    return {
+      year: yearP,
+      month: monthP,
+      day: dayP,
+      hour: hourP,
+      jeolgi: current.name,
+      unknownTime: unknownTime
+    };
+  }
+
+  function elementCounts(chart) {
+    var counts = {};
+    ELEMENTS.forEach(function (e) { counts[e] = 0; });
+    ['year','month','day','hour'].forEach(function (key) {
+      if (!chart[key]) return;
+      counts[STEM_ELEMENT[chart[key][0]]] += 1;
+      counts[BRANCH_ELEMENT[chart[key][1]]] += 1;
+    });
+    return counts;
+  }
+
+  function pillarCard(label, p, isDay) {
+    if (!p) {
+      return '<div class="pillar"><div class="label">' + label + '</div>' +
+        '<div class="char">未詳</div><div class="reading">시간 미상</div>' +
+        '<div class="element">시주 제외</div></div>';
+    }
+    return '<div class="pillar' + (isDay ? ' day' : '') + '">' +
+      '<div class="label">' + label + '</div>' +
+      '<div class="char">' + STEMS_H[p[0]] + BRANCHES_H[p[1]] + '</div>' +
+      '<div class="reading">' + STEMS[p[0]] + BRANCHES[p[1]] + '</div>' +
+      '<div class="element">' + STEM_ELEMENT[p[0]] + ' · ' + BRANCH_ELEMENT[p[1]] + '</div>' +
+      '</div>';
+  }
+
+  var form = document.getElementById('previewForm');
+  var dateInput = document.getElementById('birthDate');
+  var timeInput = document.getElementById('birthTime');
+  var unknownInput = document.getElementById('unknownTime');
+  var errorBox = document.getElementById('formError');
+  var emptyState = document.getElementById('emptyState');
+  var result = document.getElementById('result');
+
+  unknownInput.addEventListener('change', function () {
+    timeInput.disabled = unknownInput.checked;
+    if (unknownInput.checked) timeInput.value = '';
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    errorBox.textContent = '';
+    errorBox.classList.remove('show');
+
+    var dateParts = dateInput.value.split('-').map(Number);
+    if (dateParts.length !== 3 || dateParts.some(isNaN)) {
+      errorBox.textContent = '양력 생년월일을 입력해 주세요.';
+      errorBox.classList.add('show');
+      dateInput.focus();
+      return;
+    }
+
+    var year = dateParts[0], month = dateParts[1], day = dateParts[2];
+    var checkDate = new Date(Date.UTC(year, month - 1, day));
+    if (year < 1900 || year > 2100 ||
+        checkDate.getUTCFullYear() !== year ||
+        checkDate.getUTCMonth() + 1 !== month ||
+        checkDate.getUTCDate() !== day) {
+      errorBox.textContent = '1900년부터 2100년 사이의 올바른 양력 날짜를 입력해 주세요.';
+      errorBox.classList.add('show');
+      dateInput.focus();
+      return;
+    }
+
+    var unknownTime = unknownInput.checked;
+    var hour = 12, minute = 0;
+    if (!unknownTime) {
+      if (!timeInput.value) {
+        errorBox.textContent = '태어난 시간을 입력하거나 “태어난 시간을 모릅니다”를 선택해 주세요.';
+        errorBox.classList.add('show');
+        timeInput.focus();
+        return;
+      }
+      var timeParts = timeInput.value.split(':').map(Number);
+      hour = timeParts[0];
+      minute = timeParts[1] || 0;
+    }
+
+    var chart = calculate(year, month, day, hour, minute, unknownTime);
+    var counts = elementCounts(chart);
+    var total = unknownTime ? 6 : 8;
+    var maxCount = Math.max.apply(null, ELEMENTS.map(function (e) { return counts[e]; }).concat([1]));
+
+    document.getElementById('resultBasis').innerHTML =
+      '양력 ' + year + '년 ' + month + '월 ' + day + '일' +
+      (unknownTime ? ' · 시간 미상' : ' · ' + String(hour).padStart(2, '0') + ':' + String(minute).padStart(2, '0')) +
+      '<br>월주 기준 절기: ' + chart.jeolgi;
+
+    document.getElementById('pillars').innerHTML =
+      pillarCard('년주', chart.year, false) +
+      pillarCard('월주', chart.month, false) +
+      pillarCard('일주', chart.day, true) +
+      pillarCard('시주', chart.hour, false);
+
+    document.getElementById('pillarNote').textContent = unknownTime
+      ? '태어난 시간을 몰라 시주를 제외한 여섯 글자로 계산했습니다. 절기 경계일에는 월주가 달라질 수 있어 신청 후 다시 확인합니다.'
+      : '금색으로 표시한 일주가 사주의 중심입니다. 23시 이후 출생은 야자시 기준으로 다음 날 일주를 적용했습니다.';
+
+    document.getElementById('elements').innerHTML = ELEMENTS.map(function (e) {
+      var width = Math.round((counts[e] / maxCount) * 100);
+      return '<div class="element-row">' +
+        '<div class="element-name">' + e + ' ' + ELEMENT_H[e] + '</div>' +
+        '<div class="bar" aria-hidden="true"><span style="width:' + width + '%"></span></div>' +
+        '<div class="count">' + counts[e] + ' / ' + total + '</div>' +
+        '</div>';
+    }).join('');
+
+    var keywords = STEM_KEYWORDS[chart.day[0]].concat([BRANCH_KEYWORDS[chart.day[1]]]);
+    document.getElementById('keywords').innerHTML = keywords.map(function (k) {
+      return '<span class="keyword">' + k + '</span>';
+    }).join('');
+
+    document.getElementById('daySummary').innerHTML =
+      '일주는 <b>' + STEMS[chart.day[0]] + BRANCHES[chart.day[1]] +
+      '(' + STEMS_H[chart.day[0]] + BRANCHES_H[chart.day[1]] + ')</b>입니다. ' +
+      '일간 ' + STEMS[chart.day[0]] + '(' + STEM_ELEMENT[chart.day[0]] + ')의 성향과 일지 ' +
+      BRANCHES[chart.day[1]] + '(' + BRANCH_ELEMENT[chart.day[1]] + ')의 자리가 만나는 구조로, ' +
+      '이 키워드가 실제 삶에서 어떻게 쓰이는지는 전체 원국과 대운을 함께 읽어야 확정할 수 있습니다.';
+
+    emptyState.style.display = 'none';
+    result.classList.add('show');
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
