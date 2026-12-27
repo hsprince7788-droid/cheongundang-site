@@ -51,11 +51,16 @@
     background:linear-gradient(90deg,rgba(8,7,5,.93) 0%,rgba(8,7,5,.78) 42%,rgba(8,7,5,.18) 78%,rgba(8,7,5,.35) 100%),
                linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
   .hero-inner{position:relative;z-index:2;width:100%;padding:96px 0 120px}
-  .seal{display:inline-flex;align-items:center;gap:14px;margin-bottom:34px}
-  .seal-box{width:52px;height:52px;border:1px solid var(--gold);display:grid;place-items:center;
-    font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold-bright);letter-spacing:.1em;
+  .seal{display:inline-flex;align-items:center;gap:16px;margin-bottom:34px}
+  .seal-box{flex:0 0 auto;width:56px;height:56px;border:1px solid var(--gold);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px;padding:5px 0 4px;
+    font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.18;color:var(--gold-bright);
     background:rgba(10,9,8,.55);box-shadow:inset 0 0 0 3px rgba(10,9,8,.8),inset 0 0 0 4px var(--line)}
-  .seal-text{font-size:12px;letter-spacing:.42em;color:var(--gold-pale);font-weight:500}
+  .seal-box span{display:block;text-align:center;letter-spacing:.22em;text-indent:.22em}
+  .seal-text{display:flex;align-items:center;gap:12px;height:56px;padding-left:16px;
+    border-left:1px solid var(--line);font-family:var(--serif);font-size:13px;color:var(--gold-pale);font-weight:500}
+  .seal-text span{letter-spacing:.3em;text-indent:0;white-space:nowrap}
+  .seal-text .seal-dot{flex:0 0 auto;width:4px;height:4px;transform:rotate(45deg);background:var(--gold);letter-spacing:0}
   .hanja{font-family:var(--serif);font-weight:900;font-size:clamp(64px,11vw,124px);line-height:1.05;letter-spacing:.14em;
     background:linear-gradient(180deg,#f6e7c3 0%,var(--gold-bright) 45%,#a37f3d 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent}
@@ -480,8 +485,8 @@
   <div class="hero-inner">
     <div class="wrap">
       <div class="seal">
-        <div class="seal-box">靑雲<br>堂</div>
-        <div class="seal-text">사주명리 상담실</div>
+        <div class="seal-box" aria-hidden="true"><span>靑雲</span><span>堂</span></div>
+        <div class="seal-text"><span>사주명리</span><span class="seal-dot" aria-hidden="true"></span><span>상담실</span></div>
       </div>
       <div class="hanja">靑雲堂</div>
       <div class="brand">청운당 사주명리</div>
