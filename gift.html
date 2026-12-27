@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="청운당 사주명리 신년운세 선물하기 — 받는 사람 이름을 넣은 2027 신년운세 선물 카드를 만들어 보내세요." />
+<link rel="icon" href="data:," />
+<title>2027 신년운세 선물하기 | 청운당 사주명리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0908;--panel:#161310;--panel2:#1c1812;--gold:#c9a45c;--gold-bright:#e8c987;--gold-pale:#f0dfb8;
+    --line:rgba(201,164,92,.28);--line-soft:rgba(201,164,92,.15);--ink:#efe7d6;--muted:#b8ab90;--faint:#8d8168;
+    --serif:"Noto Serif KR",serif;--sans:"Noto Sans KR",sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(circle at 82% 0%,rgba(201,164,92,.13),transparent 34rem),var(--bg);
+    color:var(--ink);font-family:var(--sans);line-height:1.75;font-weight:300;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0}
+  .seal{display:inline-flex;align-items:center;gap:14px}
+  .seal-box{width:52px;height:52px;border:1px solid var(--gold);display:grid;place-items:center;
+    font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold-bright);letter-spacing:.1em;background:rgba(10,9,8,.55)}
+  .seal-text{font-size:12px;letter-spacing:.42em;color:var(--gold-pale);font-weight:500}
+  .home{color:var(--muted);font-size:14px;border-bottom:1px solid var(--line-soft);padding-bottom:2px}
+  .hero{padding:44px 0 48px;max-width:820px}
+  .kicker{font-size:12px;letter-spacing:.44em;color:var(--gold);font-weight:500;margin-bottom:18px}
+  h1,h2{font-family:var(--serif)}
+  h1{font-size:clamp(36px,6vw,60px);line-height:1.3;font-weight:700}
+  h1 em{font-style:normal;color:var(--gold-bright)}
+  .lede{margin-top:22px;color:var(--muted);font-size:17px;line-height:1.95}
+  .layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start;padding-bottom:96px}
+  .panel{border:1px solid var(--line-soft);background:linear-gradient(160deg,var(--panel2),var(--panel) 58%);padding:36px}
+  .panel h2{font-size:26px}
+  .sub{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.9}
+  .field{margin-top:24px}
+  label{display:block;font-size:13px;letter-spacing:.08em;color:var(--gold-pale);font-weight:500;margin-bottom:9px}
+  input,select,textarea{width:100%;min-height:54px;border:1px solid var(--line);background:rgba(0,0,0,.32);
+    color:var(--ink);font:400 16px var(--sans);padding:13px 15px;outline:none;border-radius:0}
+  textarea{min-height:88px;resize:vertical;line-height:1.7}
+  input:focus,select:focus,textarea:focus{border-color:var(--gold-bright);box-shadow:0 0 0 3px rgba(201,164,92,.14)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 26px;font-size:16px;
+    font-weight:500;cursor:pointer;border:1px solid transparent;font-family:var(--sans);text-align:center;width:100%}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1a1206;font-weight:700;margin-top:28px}
+  .btn-ghost{border-color:var(--line);color:var(--gold-pale);background:rgba(10,9,8,.45);margin-top:12px}
+  .privacy{margin-top:22px;border-top:1px solid var(--line-soft);padding-top:20px;color:var(--faint);font-size:13px;line-height:1.9}
+  .privacy b{color:var(--muted);font-weight:500}
+  .cardbox{text-align:center}
+  canvas{width:min(100%,480px);height:auto;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .note{margin-top:16px;color:var(--faint);font-size:13.5px}
+  @media(max-width:860px){.layout{grid-template-columns:1fr}.panel{padding:28px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="seal" href="index.html"><span class="seal-box">靑雲<br>堂</span><span class="seal-text">사주명리 상담실</span></a>
+    <a class="home" href="index.html">청운당 홈으로</a>
+  </div>
+  <div class="hero">
+    <div class="kicker">2027 신년운세 선물하기</div>
+    <h1>소중한 사람에게<br><em>새해 운세</em>를 선물하세요</h1>
+    <p class="lede">받는 사람 이름을 넣으면 검정과 금색의 선물 카드가 바로 만들어집니다.
+    카드에는 2027 신년운세 무료 미리보기 안내가 함께 들어가, 받은 분이 자기 사주로 바로 확인할 수 있습니다.</p>
+  </div>
+  <div class="layout">
+    <div class="panel">
+      <h2>선물 카드 만들기</h2>
+      <p class="sub">이름과 한마디만 넣으세요. 카드 이미지는 이 기기 안에서 만들어집니다.</p>
+      <div class="field">
+        <label for="to">받는 사람 이름</label>
+        <input id="to" type="text" maxlength="12" placeholder="예: 홍길동" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="from">보내는 사람 이름 (선택)</label>
+        <input id="from" type="text" maxlength="12" placeholder="예: 김청운" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="msg">새해 한마디</label>
+        <select id="msg">
+          <option>2027년, 좋은 기운이 가득하시길 바랍니다</option>
+          <option>새해에는 바라는 일이 차례로 이뤄지길 바랍니다</option>
+          <option>건강하고 평안한 한 해 되시길 바랍니다</option>
+          <option>올해는 재물과 기회가 함께 오길 바랍니다</option>
+          <option value="custom">직접 쓰기</option>
+        </select>
+      </div>
+      <div class="field" id="customBox" style="display:none">
+        <label for="custom">직접 쓴 한마디</label>
+        <textarea id="custom" maxlength="60" placeholder="60자까지 쓸 수 있습니다"></textarea>
+      </div>
+      <button class="btn btn-gold" id="download" type="button">선물 카드 이미지 저장하기</button>
+      <button class="btn btn-ghost" id="share" type="button">카드와 링크 함께 공유하기</button>
+      <p class="privacy"><b>입력한 이름과 한마디는 서버로 전송하거나 저장하지 않습니다.</b>
+      카드 만들기는 브라우저 안에서만 이뤄집니다. 저장한 이미지를 카카오톡 등으로 보내시면 됩니다.</p>
+    </div>
+    <div class="panel cardbox">
+      <canvas id="card" width="1080" height="1350" aria-label="신년운세 선물 카드 미리보기"></canvas>
+      <p class="note">미리보기입니다. 저장하면 1080×1350 이미지로 내려받아집니다.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var to=document.getElementById('to'),from=document.getElementById('from'),
+      msg=document.getElementById('msg'),custom=document.getElementById('custom'),
+      customBox=document.getElementById('customBox'),cv=document.getElementById('card'),ctx=cv.getContext('2d');
+  function message(){return msg.value==='custom'?(custom.value.trim()||'2027년, 좋은 기운이 가득하시길 바랍니다'):msg.value;}
+  function wrap(text,x,y,maxW,lh,font,color){
+    ctx.font=font;ctx.fillStyle=color;ctx.textAlign='center';
+    var words=text.split(' '),line='',yy=y;
+    for(var i=0;i<words.length;i++){
+      var t=line?line+' '+words[i]:words[i];
+      if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=words[i];yy+=lh;}
+      else line=t;
+    }
+    if(line)ctx.fillText(line,x,yy);
+    return yy;
+  }
+  function draw(){
+    var W=1080,H=1350;
+    var g=ctx.createRadialGradient(860,80,60,540,675,980);
+    g.addColorStop(0,'#2a2113');g.addColorStop(.45,'#14100a');g.addColorStop(1,'#0a0908');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // 별빛
+    ctx.fillStyle='rgba(232,201,135,.75)';
+    var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+    for(var i=0;i<110;i++){var sx=rnd()*W,sy=rnd()*H,r=rnd()*2.2+.6;
+      ctx.globalAlpha=.25+rnd()*.65;ctx.beginPath();ctx.arc(sx,sy,r,0,7);ctx.fill();}
+    ctx.globalAlpha=1;
+    // 테두리
+    ctx.strokeStyle='#c9a45c';ctx.lineWidth=3;ctx.strokeRect(48,48,W-96,H-96);
+    ctx.strokeStyle='rgba(201,164,92,.4)';ctx.lineWidth=1;ctx.strokeRect(66,66,W-132,H-132);
+    // 오행 원형 도식
+    var cx=540,cy=330,R=150,els=[['목','#7fae6d'],['화','#c96a5c'],['토','#c9a45c'],['금','#c8c4bb'],['수','#6d8fae']];
+    ctx.strokeStyle='rgba(201,164,92,.55)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+    for(var j=0;j<5;j++){
+      var a=-Math.PI/2+j*Math.PI*2/5,px=cx+Math.cos(a)*R,py=cy+Math.sin(a)*R;
+      ctx.fillStyle='#14100a';ctx.strokeStyle=els[j][1];ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(px,py,44,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle=els[j][1];ctx.font='700 40px "Noto Serif KR",serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(els[j][0],px,py+2);
+    }
+    ctx.fillStyle='#e8c987';ctx.font='900 76px "Noto Serif KR",serif';ctx.fillText('運',cx,cy+4);
+    ctx.textBaseline='alphabetic';
+    // 문구
+    ctx.fillStyle='#c9a45c';ctx.font='500 30px "Noto Sans KR",sans-serif';
+    ctx.fillText('청 운 당 사 주 명 리',540,600);
+    ctx.fillStyle='#efe7d6';ctx.font='700 74px "Noto Serif KR",serif';
+    ctx.fillText('2027 신년운세 선물',540,700);
+    var name=to.value.trim();
+    ctx.fillStyle='#e8c987';ctx.font='700 58px "Noto Serif KR",serif';
+    ctx.fillText(name?name+' 님께':'소중한 분께',540,800);
+    wrap(message(),540,880,820,52,'400 36px "Noto Sans KR",sans-serif','#d8cdb2');
+    var sender=from.value.trim();
+    if(sender){ctx.fillStyle='#b8ab90';ctx.font='400 32px "Noto Sans KR",sans-serif';
+      ctx.fillText('— '+sender+' 드림',540,1010);}
+    // 하단 안내 박스
+    ctx.strokeStyle='rgba(201,164,92,.6)';ctx.lineWidth=2;ctx.strokeRect(150,1060,780,170);
+    ctx.fillStyle='#f0dfb8';ctx.font='700 38px "Noto Serif KR",serif';
+    ctx.fillText('내 사주로 보는 2027년, 무료 미리보기',540,1130);
+    ctx.fillStyle='#e8c987';ctx.font='500 36px "Noto Sans KR",sans-serif';
+    ctx.fillText('cheongundang.kr/preview.html',540,1190);
+  }
+  function refresh(){customBox.style.display=msg.value==='custom'?'block':'none';draw();}
+  [to,from,custom].forEach(function(el){el.addEventListener('input',draw);});
+  msg.addEventListener('change',refresh);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  draw();
+  function blob(){return new Promise(function(res){cv.toBlob(res,'image/png');});}
+  document.getElementById('download').addEventListener('click',function(){
+    blob().then(function(b){
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(b);
+      a.download='청운당-2027신년운세-선물카드.png';
+      a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    });
+  });
+  document.getElementById('share').addEventListener('click',function(){
+    var text='2027 신년운세를 선물합니다. 내 사주로 무료 미리보기: https://cheongundang.kr/preview.html';
+    blob().then(function(b){
+      var file=new File([b],'청운당-2027신년운세-선물카드.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:'2027 신년운세 선물',text:text}).catch(function(){});
+      }else if(navigator.share){
+        navigator.share({title:'2027 신년운세 선물',text:text,url:'https://cheongundang.kr/preview.html'}).catch(function(){});
+      }else if(navigator.clipboard){
+        navigator.clipboard.writeText(text).then(function(){alert('공유 문구를 복사했습니다. 카드 이미지는 저장 버튼으로 내려받아 함께 보내세요.');});
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
