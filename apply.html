@@ -374,8 +374,10 @@ $('copyBtn').onclick=async()=>{
  const url=TALLY_FORM_URL.trim();
  if(!url)return;
  if(!url.startsWith('https://tally.so/')){console.warn('TALLY_FORM_URL은 https://tally.so/ 주소여야 합니다.');return;}
- $('tallyFrame').src=url;
- $('tallyOpen').href=url;
+ let tallyUrl=url;
+ try{const q=new URLSearchParams(location.search);const saved=JSON.parse(sessionStorage.getItem('cheongundang_utm')||'{}');const u=new URL(url);['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{const v=q.get(k)||saved[k];if(v)u.searchParams.set(k,v)});tallyUrl=u.toString();}catch(e){}
+ $('tallyFrame').src=tallyUrl;
+ $('tallyOpen').href=tallyUrl;
  $('tallyEmbed').classList.remove('hidden');
  $('applyForm').classList.add('hidden');
  document.querySelector('.steps').classList.add('hidden');

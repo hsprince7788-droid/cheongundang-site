@@ -94,18 +94,19 @@
   .keyword{border:1px solid var(--line-soft);background:rgba(201,164,92,.05);color:var(--gold-pale);padding:8px 14px;font-size:14px}
   .day-summary{margin-top:18px;color:var(--muted);font-size:15px;line-height:1.95}
   .day-summary b{color:var(--ink);font-weight:500}
-  .locked{position:relative;margin-top:38px;border:1px solid var(--line);overflow:hidden;background:rgba(0,0,0,.28)}
-  .locked-inner{padding:30px;filter:blur(5px);opacity:.48;user-select:none;pointer-events:none}
+  .locked{position:relative;margin-top:38px;border:1px solid var(--line);overflow:visible;background:rgba(0,0,0,.28)}
+  .locked-inner{padding:30px 30px 8px;filter:blur(5px);opacity:.48;user-select:none;pointer-events:none}
   .locked-inner h3{font-size:22px;margin-bottom:16px}
   .locked-line{height:13px;background:rgba(240,223,184,.32);margin:13px 0}
   .locked-line:nth-child(3){width:88%}.locked-line:nth-child(4){width:96%}.locked-line:nth-child(5){width:72%}
-  .lock-cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;
+  .lock-cover{position:relative;display:grid;place-items:center;text-align:center;padding:28px;
     background:linear-gradient(180deg,rgba(10,9,8,.18),rgba(10,9,8,.88))}
   .lock-mark{width:52px;height:52px;margin:0 auto 16px;border:1px solid var(--gold);display:grid;place-items:center;
     font-family:var(--serif);font-size:24px;color:var(--gold-bright);background:rgba(10,9,8,.72)}
   .lock-cover h3{font-size:24px;line-height:1.5}
   .lock-cover p{margin:10px auto 22px;max-width:520px;color:var(--muted);font-size:14.5px;line-height:1.9}
   .lock-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+  .lock-cover .btn{display:inline-flex;position:relative;z-index:2;visibility:visible;opacity:1}
   .lock-list span{border:1px solid var(--line-soft);padding:6px 11px;color:var(--gold-pale);font-size:12.5px;background:rgba(10,9,8,.55)}
   footer{border-top:1px solid var(--line-soft);background:var(--bg2);padding:44px 0 64px;text-align:center}
   .f-brand{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.3em;color:var(--gold-pale)}
@@ -556,6 +557,10 @@
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
+</script>
+<script>
+// UTM 유입 측정: 인스타·스레드 등에서 붙인 utm_* 값을 신청 링크까지 그대로 전달합니다.
+(function(){var q=new URLSearchParams(location.search);var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];var vals={};keys.forEach(function(k){if(q.get(k))vals[k]=q.get(k)});if(!Object.keys(vals).length)return;try{sessionStorage.setItem('cheongundang_utm',JSON.stringify(vals))}catch(e){}document.querySelectorAll('a[href*="apply.html"]').forEach(function(a){try{var u=new URL(a.getAttribute('href'),location.href);Object.keys(vals).forEach(function(k){u.searchParams.set(k,vals[k])});a.setAttribute('href',u.pathname.split('/').pop()+u.search)}catch(e){}});})();
 </script>
 </body>
 </html>
