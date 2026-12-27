@@ -226,6 +226,34 @@
   .cross-item p{font-size:14.5px;color:var(--muted);line-height:1.95}
   .cross-item p b{color:var(--gold-pale);font-weight:500}
 
+  /* ---------- name feature (상호 작명 · 개명 전용) ---------- */
+  .name-feature{margin-top:34px;border:1px solid var(--gold);position:relative;overflow:hidden;
+    background:linear-gradient(150deg,rgba(201,164,92,.16),var(--panel) 55%,var(--panel2));padding:44px}
+  .name-feature::before{content:"名";position:absolute;right:-10px;top:-70px;font-family:var(--serif);
+    font-weight:900;font-size:280px;line-height:1;color:rgba(201,164,92,.07);pointer-events:none}
+  .name-feature .nf-label{font-size:11.5px;letter-spacing:.34em;color:var(--gold);font-weight:500;margin-bottom:12px;position:relative}
+  .name-feature>h4{font-family:var(--serif);font-size:clamp(25px,3.6vw,34px);font-weight:700;line-height:1.45;color:var(--gold-pale);position:relative}
+  .name-feature>h4 em{font-style:normal;color:var(--gold-bright)}
+  .name-feature .nf-lede{margin-top:14px;color:var(--muted);font-size:15px;line-height:1.95;max-width:780px;position:relative}
+  .name-feature .nf-lede b{color:var(--ink);font-weight:500}
+  .nf-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px;position:relative}
+  .nf-card{border:1px solid var(--line);background:rgba(10,9,8,.45);padding:32px 30px;display:flex;flex-direction:column}
+  .nf-card .nf-glyph{font-family:var(--serif);font-size:14px;color:var(--gold);letter-spacing:.3em}
+  .nf-card h5{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.4;margin:12px 0 10px;color:var(--ink)}
+  .nf-card>p{font-size:14.5px;color:var(--muted);line-height:1.95}
+  .nf-card>p b{color:var(--gold-pale);font-weight:500}
+  .nf-list{list-style:none;margin:18px 0 4px;padding:0}
+  .nf-list li{position:relative;padding:7px 0 7px 22px;font-size:14.5px;color:var(--muted);line-height:1.8;
+    border-top:1px solid var(--line-soft)}
+  .nf-list li::before{content:"◆";position:absolute;left:0;top:7px;font-size:10px;color:var(--gold)}
+  .nf-list li b{color:var(--gold-pale);font-weight:500}
+  .nf-foot{margin-top:auto;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .nf-price{font-family:var(--serif);font-size:32px;font-weight:900;color:var(--gold-bright);line-height:1.2}
+  .nf-price small{font-size:15px;font-weight:600}
+  .nf-price span{display:block;font-family:var(--sans);font-size:12px;font-weight:300;color:var(--faint);margin-top:3px}
+  .nf-sub{margin-top:14px;font-size:13.5px;color:var(--faint);line-height:1.85}
+  .nf-sub b{color:var(--gold-pale);font-weight:500}
+
   /* ---------- concerns (고민별 입구) ---------- */
   .concerns{border-top:1px solid var(--line)}
   .concern{display:grid;grid-template-columns:76px 1fr auto;gap:30px;align-items:center;
@@ -372,6 +400,7 @@
     .singles-head{flex-direction:column;align-items:flex-start;gap:20px}
     .single-list{grid-template-columns:1fr}
     .single:nth-child(even){border-left:none;padding-left:6px}
+    .nf-grid{grid-template-columns:1fr}
   }
   @media (max-width:600px){
     .wrap{padding:0 20px}
@@ -398,6 +427,9 @@
     .free-price{font-size:44px}
     .benefit{padding:24px 22px}
     .cross{padding:32px 24px}
+    .name-feature{padding:32px 24px}
+    .nf-card{padding:26px 22px}
+    .nf-foot .btn{flex:1 1 auto}
     .cross-grid{grid-template-columns:1fr}
     .cross-item{padding:24px 0 4px}
     .cross-item+.cross-item{padding-left:0;border-left:none;border-top:1px solid var(--line-soft);margin-top:20px}
@@ -823,6 +855,61 @@
               후보 날짜와 피하시면 좋은 날의 근거를 함께 안내해 드립니다.
             </p>
           </div>
+        </div>
+      </div>
+
+      <!-- 상호 작명 · 개명 전용 -->
+      <div class="name-feature" id="name-feature">
+        <div class="nf-label">이름 전문 · 商號作名 / 改名</div>
+        <h4>사업체 상호도, 내 이름도<br><em>사주와 함께</em> 정합니다</h4>
+        <p class="nf-lede">
+          상호는 간판과 계약서에 남고, 이름은 평생 불립니다.
+          청운당은 이름만 예쁘게 짓는 데서 멈추지 않고, <b>대표자·본인의 사주와 오행이 이름과 맞는지</b>까지 함께 봅니다.
+          개업 날짜와 로고 색상, 지금 이름이 왜 걸리는지까지 — <b>이 가격에 이것까지</b> 담아 드립니다.
+        </p>
+        <div class="nf-grid">
+          <article class="nf-card" id="sangho-feature">
+            <div class="nf-glyph">商號作名 · 사업체 상호 작명</div>
+            <h5>상호 작명</h5>
+            <p>
+              사업체 이름은 매일 불리고, 간판과 계약서에 남습니다.
+              <b>대표자 사주와 업종 오행</b>을 함께 살펴 상호를 정하고,
+              개업 날짜까지 한 번에 챙겨 드립니다.
+              개인사업자와 법인은 보는 기준이 달라, 신청하실 때 구분을 알려 주세요.
+            </p>
+            <ul class="nf-list">
+              <li><b>상호 후보 5개</b> — 뜻풀이와 오행 분석 포함</li>
+              <li><b>대표자 사주 궁합</b> — 대표자와 상호의 조화 진단</li>
+              <li><b>로고 색상 오행 가이드</b> — 간판·로고에 쓸 색 방향</li>
+              <li><b>개업 택일 1회</b> — 사업주 사주와 업종 흐름으로 고른 개업일</li>
+              <li><b>행운번호 · 행운방향 · 행운 문방향</b> 포함</li>
+            </ul>
+            <div class="nf-foot">
+              <div class="nf-price">29,000<small>원</small><span>상호 작명 · 7일 채팅 상담 포함 · 개인·법인 구분 없이</span></div>
+              <a class="btn btn-gold btn-sm" href="apply.html">상호 작명 신청하기</a>
+            </div>
+          </article>
+
+          <article class="nf-card" id="gaemyeong-feature">
+            <div class="nf-glyph">改名 · 개명과 이름 감명</div>
+            <h5>개명 작명</h5>
+            <p>
+              새 이름부터 짓지 않습니다. <b>지금 이름이 사주와 맞는지부터 진단</b>하고,
+              무엇이 걸리는지 밝힌 뒤에 새 이름을 드립니다.
+              신청하실 때 <b>기존 이름의 한글과 한자</b>를 반드시 함께 보내 주세요.
+            </p>
+            <ul class="nf-list">
+              <li><b>기존 이름 감명 기본 포함</b> — 한글·한자 뜻풀이와 오행 조화·충돌 진단</li>
+              <li><b>새 이름 후보 5개</b> — 뜻풀이와 오행 분석 포함</li>
+              <li><b>개명 사유 정리문</b> — 왜 바꾸는지 근거를 정리해 드립니다</li>
+              <li><b>행운번호 · 행운방향 · 행운색상</b>과 작명인증서 페이지 포함</li>
+            </ul>
+            <div class="nf-foot">
+              <div class="nf-price">9,900<small>원</small><span>개명 작명 · 기존 이름 감명 포함 · 7일 채팅 상담 포함</span></div>
+              <a class="btn btn-gold btn-sm" href="apply.html">개명 신청하기</a>
+            </div>
+            <p class="nf-sub">이름만 먼저 확인하고 싶으시면 <b>이름 감명 단독 4,900원</b>으로 기존 이름 진단만 받으실 수 있습니다.</p>
+          </article>
         </div>
       </div>
 
