@@ -29,6 +29,10 @@ h1 em{font-style:normal;color:var(--gold2)}
 .step b{display:block;font-family:var(--serif);font-size:15px;color:var(--muted);margin-bottom:2px}
 .step.on{border-color:var(--gold);color:var(--pale);background:rgba(201,164,92,.09)}
 .step.on b{color:var(--gold2)}
+.selected-notice{border:2px solid var(--gold);background:rgba(201,164,92,.12);color:var(--pale);padding:16px 18px;margin:22px 0 0;font-size:16px;line-height:1.7}
+.selected-notice b{color:var(--gold2)}
+.pay-highlight{outline:3px solid var(--gold2);outline-offset:3px;box-shadow:0 0 0 6px rgba(201,164,92,.18)}
+.pay-dim{opacity:.42}
 .panel{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel) 58%);padding:clamp(24px,5vw,44px)}
 .panel h2{font-family:var(--serif);font-size:clamp(24px,4.6vw,32px);line-height:1.4;margin-bottom:10px}
 .panel .sub{color:var(--muted);font-size:15px;margin-bottom:28px}
@@ -91,6 +95,7 @@ textarea{min-height:104px;resize:vertical}
   <p class="kicker">상담 신청</p>
   <h1>신청은 홈페이지에서,<br><em>한 번에</em> 접수합니다</h1>
   <p class="lede">순서는 <b>① 신청서 작성 → ② 카카오페이 결제</b>입니다. 입금자명과 결제 시각은 신청서에 기입해 주세요. 카카오 채널로 따로 보내지 않으셔도 됩니다. 신청서를 먼저 제출하신 뒤, 아래 결제 버튼으로 상품 금액을 결제해 주세요.</p>
+<div class="selected-notice" id="selectedNotice" hidden></div>
 
 
   <nav class="steps" aria-label="신청 단계">
@@ -112,13 +117,15 @@ textarea{min-height:104px;resize:vertical}
     <p class="sub" style="border:2px solid #c9a45c;padding:14px 16px;font-size:17px;line-height:1.7"><b>신청하신 상품과 같은 금액의 버튼 하나만</b> 눌러 주세요. 금액이 다르면 확인이 늦어집니다.<br>요약운세 <b>2,900원</b> · 이름 감명 <b>4,900원</b> · 단품(신생아·개명 작명·궁합·택일·풍수) <b>9,900원</b> · 심층 리포트 <b>15,000원</b> · 상호 작명 <b>29,000원</b></p>
     <p class="sub">신청서를 제출하신 뒤 상품에 맞는 버튼을 눌러 결제해 주세요. 신청서에 기입해 주신 <b>입금자명과 결제 시각</b>으로 확인한 뒤 제작을 시작합니다. 카카오 채널로 따로 보내지 않으셔도 됩니다. 잘못 결제하셨다면 카카오 채널로 입금자명과 결제 시각을 알려 주세요.</p>
     <div class="actions" style="flex-wrap:wrap;gap:10px">
-      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF55aa02520" target="_blank" rel="noopener">요약운세 2,900원 결제</a>
-      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF599200461" target="_blank" rel="noopener">이름 감명 4,900원 결제</a>
-      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF5135608487" target="_blank" rel="noopener">단품 9,900원 결제 (신생아·개명 작명·궁합·택일·풍수)</a>
-      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF51d4c04052" target="_blank" rel="noopener">심층 리포트 15,000원 결제</a>
-      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF538a408346" target="_blank" rel="noopener">상호 작명 29,000원 결제</a>
+      <a class="btn btn-gold" data-pay-product="summary" href="https://qr.kakaopay.com/Ej9ID9rF55aa02520" target="_blank" rel="noopener">요약운세 2,900원 결제</a>
+      <a class="btn btn-gold" data-pay-product="gammyeong" href="https://qr.kakaopay.com/Ej9ID9rF599200461" target="_blank" rel="noopener">이름 감명 4,900원 결제</a>
+      <a class="btn btn-gold" data-pay-product="danpum" href="https://qr.kakaopay.com/Ej9ID9rF5135608487" target="_blank" rel="noopener">단품 9,900원 결제 (신생아·개명 작명·궁합·택일·풍수)</a>
+      <a class="btn btn-gold" data-pay-product="deep" href="https://qr.kakaopay.com/Ej9ID9rF51d4c04052" target="_blank" rel="noopener">심층 리포트 15,000원 결제</a>
+      <a class="btn btn-gold" data-pay-product="sangho" href="https://qr.kakaopay.com/Ej9ID9rF538a408346" target="_blank" rel="noopener">상호 작명 29,000원 결제</a>
     </div>
     <p class="sub" style="margin-top:18px">개명 작명 9,900원에는 <b>기존 이름 감명+개명 사유 정리문</b>이, 상호 작명 29,000원에는 <b>대표자 사주 궁합+로고 색상 오행 가이드+개업 택일 1회</b>가 포함됩니다. <b>개명을 신청하시면 기존 이름의 한글과 한자를 반드시 적어 주세요.</b></p>
+<p class="sub" style="margin-top:18px"><b>받는 방법</b> — 리포트는 <b>PDF 파일</b>로 보내드립니다. 신청서에서 <b>카카오톡 또는 이메일</b> 중 받으실 방법을 선택해 주세요. 발송 목표는 평일 1일 이내이며 풍수·작명은 최대 2일입니다.<br><b>상담 기간</b> — 요약운세·단품은 <b>리포트 발송 후 7일</b>, 심층 리포트는 <b>결제 확인 후 1개월</b>입니다. 만료일은 발송·결제 확인 시 안내합니다.</p>
+<p class="sub" style="margin-top:18px"><b>취소·환불 안내</b> — 리포트 제작을 시작하기 전에는 신청 취소와 전액 환불이 가능합니다. 개인 사주를 분석해 제작하는 정보 서비스 특성상 <b>제작이 시작된 뒤나 리포트가 발송된 뒤에는 단순 변심으로 인한 환불이 어렵습니다.</b> 입력 정보 오류로 잘못 제작된 경우나 약속한 기한 안에 발송되지 않은 경우에는 재제작·재발송 또는 환불로 처리합니다.</p>
   </section>
   <form id="applyForm" novalidate>
     <section class="panel" id="panel1">
@@ -235,7 +242,7 @@ textarea{min-height:104px;resize:vertical}
         <a class="btn btn-ghost" href="https://pf.kakao.com/_vBxcDX" target="_blank" rel="noopener">카카오 채널 상담</a>
       </div>
       <p class="msg" id="msg4" role="status"></p>
-      <p class="note">상담 시간은 평일 오전 10시–오후 8시입니다. 결제 확인 전에는 제작을 시작하지 않으며, 상담 기간 만료일은 결제·발송 확인 시 안내합니다.</p>
+      <p class="note">상담 시간은 평일 오전 10시–오후 8시입니다. 결제 확인 전에는 제작을 시작하지 않으며, 상담 기간은 요약운세·단품은 리포트 발송 후 7일, 심층 리포트는 결제 확인 후 1개월이며 만료일은 발송·결제 확인 시 안내합니다. 리포트는 PDF로 카카오톡 또는 이메일 중 선택하신 방법으로 보내드립니다.</p>
     </section>
   </form>
   <p class="note" id="applyNotice">신청 내용은 신청서를 통해 접수됩니다. 입금자명과 결제 시각은 신청서에 기입해 주세요.</p>
@@ -244,7 +251,7 @@ textarea{min-height:104px;resize:vertical}
 // 신청 폼 주소입니다. 주소가 바뀌면 이 한 곳만 수정하세요.
 const TALLY_FORM_URL="https://tally.so/r/laRvxB";
 const PRODUCTS=[
- {id:'summary',glyph:'要約',name:'요약운세',desc:'원국표·오행·십성 분석과 채팅 상담',price:2900,period:'결제 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF55aa02520'},
+ {id:'summary',glyph:'要約',name:'요약운세',desc:'원국표·오행·십성 분석과 채팅 상담',price:2900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF55aa02520'},
  {id:'jakmyeong',glyph:'作名',name:'신생아·개명 작명',desc:'후보 5개 · 개명은 기존 이름 감명+개명 사유 정리문 포함',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
  {id:'gammyeong',glyph:'感名',name:'이름 감명 단독',desc:'기존 이름 한글·한자 뜻풀이와 사주 오행 진단',price:4900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF599200461'},
  {id:'sangho',glyph:'商號',name:'상호 작명',desc:'후보 5개 + 대표자 사주 궁합 + 로고 색상 오행 가이드 + 개업 택일 1회',price:29000,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF538a408346'},
@@ -260,9 +267,29 @@ const productsEl=$('products');
 PRODUCTS.forEach(p=>{
  const b=document.createElement('button');b.type='button';b.className='product';b.dataset.id=p.id;
  b.innerHTML=`<span class="glyph">${p.glyph}</span><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${won(p.price)}<span>${p.period}</span></div>`;
- b.onclick=()=>{selected=p;document.querySelectorAll('.product').forEach(x=>x.classList.toggle('sel',x===b));$('msg1').textContent='';};
+ b.onclick=()=>{selected=p;document.querySelectorAll('.product').forEach(x=>x.classList.toggle('sel',x===b));highlightSelected();$('msg1').textContent='';};
  productsEl.appendChild(b);
 });
+function payGroup(id){return ['jakmyeong','gunghap','taekil','pungsu'].includes(id)?'danpum':id;}
+function highlightSelected(){
+ if(!selected)return;
+ const group=payGroup(selected.id);
+ document.querySelectorAll('[data-pay-product]').forEach(a=>{
+   const match=a.dataset.payProduct===group;
+   a.classList.toggle('pay-highlight',match);
+   a.classList.toggle('pay-dim',!match);
+   if(match)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+ });
+ const notice=$('selectedNotice');
+ notice.hidden=false;
+ notice.innerHTML='<b>선택하신 상품: '+selected.name+' · '+won(selected.price)+'</b><br>'+selected.period+' · 리포트는 PDF로 카카오톡 또는 이메일 중 선택하신 방법으로 보내드립니다.<br>신청서에서도 같은 상품을 선택해 주세요. 결제는 아래 버튼 중 <b>강조 표시된 '+won(selected.price)+' 버튼</b>으로 해 주세요.';
+ document.querySelectorAll('.product').forEach(x=>x.classList.toggle('sel',x.dataset.id===selected.id));
+}
+(function initFromQuery(){
+ const id=new URLSearchParams(window.location.search).get('product');
+ const p=PRODUCTS.find(x=>x.id===id);
+ if(p){selected=p;highlightSelected();}
+})();
 function show(n){
  [1,2,3,4].forEach(i=>$('panel'+i).classList.toggle('hidden',i!==n));
  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
