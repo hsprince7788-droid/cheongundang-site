@@ -97,9 +97,10 @@ textarea{min-height:104px;resize:vertical}
     <p class="sub">신청서를 제출하신 뒤 상품에 맞는 버튼을 눌러 결제해 주세요. 결제 후 카카오 채널 채팅으로 <b>입금자명과 결제 시각</b>을 보내 주시면 확인 후 제작을 시작합니다.</p>
     <div class="actions" style="flex-wrap:wrap;gap:10px">
       <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF55aa02520" target="_blank" rel="noopener">요약운세 2,900원 결제</a>
-      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF5135608487" target="_blank" rel="noopener">단품 9,900원 결제 (작명·궁합·택일·풍수)</a>
+      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF5135608487" target="_blank" rel="noopener">단품 9,900원 결제 (신생아·개명 작명·궁합·택일·풍수)</a>
       <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF51d4c04052" target="_blank" rel="noopener">심층 리포트 15,000원 결제</a>
     </div>
+    <p class="sub" style="margin-top:18px">작명은 <b>신생아 작명 9,900원 · 개명 작명 9,900원(기존 이름 감명+개명 사유 정리문 포함) · 이름 감명 단독 4,900원 · 상호 작명 29,000원(대표자 사주 궁합+로고 색상 오행 가이드+개업 택일 1회 포함)</b>입니다. 이름 감명 단독과 상호 작명은 신청서 제출 후 카카오 채널로 안내되는 결제 링크로 결제해 주세요. <b>개명을 신청하시면 기존 이름의 한글과 한자를 반드시 적어 주세요.</b></p>
   </section>
 
   <nav class="steps" aria-label="신청 단계">
@@ -149,8 +150,10 @@ textarea{min-height:104px;resize:vertical}
       </div>
 
       <div class="extra" data-extra="jakmyeong">
-        <h3>작명 추가 정보</h3><p class="sub">성씨와 한자는 반드시 필요합니다. 본관·항렬·피할 글자는 선택사항입니다.</p>
+        <h3>작명 추가 정보</h3><p class="sub">신생아·개명·상호 중 구분을 골라 주세요. 개명은 기존 이름의 한글과 한자가 반드시 필요합니다. 본관·항렬·피할 글자는 선택사항입니다.</p>
         <div class="grid">
+          <div class="field"><label for="jType">작명 구분 *</label><select id="jType"><option value="">선택해 주세요</option><option>신생아·자녀 작명</option><option>개명 작명 (기존 이름 감명 포함)</option><option>이름 감명 단독</option><option>상호 작명</option></select></div>
+          <div class="field"><label for="jCurrent">기존 이름 한글·한자 (개명·감명 필수)</label><input id="jCurrent" placeholder="예: 홍길동 洪吉童"></div>
           <div class="field"><label for="jSurname">아이 성씨와 한자 *</label><input id="jSurname" placeholder="예: 홍 洪"></div>
           <div class="field"><label for="jSiblings">형제자매</label><input id="jSiblings" placeholder="없으면 없음 / 있으면 이름과 생년월일"></div>
           <div class="field full"><label for="jParents">부모 정보 *</label><textarea id="jParents" placeholder="아버지 이름·생년월일·태어난 시간·양력/음력&#10;어머니 이름·생년월일·태어난 시간·양력/음력"></textarea></div>
@@ -239,7 +242,9 @@ textarea{min-height:104px;resize:vertical}
 const TALLY_FORM_URL="https://tally.so/r/laRvxB";
 const PRODUCTS=[
  {id:'summary',glyph:'要約',name:'요약운세',desc:'원국표·오행·십성 분석과 채팅 상담',price:2900,period:'결제 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF55aa02520'},
- {id:'jakmyeong',glyph:'作名',name:'작명 상담',desc:'이름 후보 5개와 가족 궁합 교차분석',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
+ {id:'jakmyeong',glyph:'作名',name:'신생아·개명 작명',desc:'후보 5개 · 개명은 기존 이름 감명+개명 사유 정리문 포함',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
+ {id:'gammyeong',glyph:'感名',name:'이름 감명 단독',desc:'기존 이름 한글·한자 뜻풀이와 사주 오행 진단',price:4900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://pf.kakao.com/_vBxcDX'},
+ {id:'sangho',glyph:'商號',name:'상호 작명',desc:'후보 5개 + 대표자 사주 궁합 + 로고 색상 오행 가이드 + 개업 택일 1회',price:29000,period:'리포트 발송 후 7일 채팅 상담',pay:'https://pf.kakao.com/_vBxcDX'},
  {id:'gunghap',glyph:'宮合',name:'궁합 상담',desc:'두 사람의 구조와 관계 운영 매뉴얼',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
  {id:'taekil',glyph:'擇日',name:'택일 상담',desc:'가족 전원 사주와 손 없는 날 후보 비교',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
  {id:'pungsu',glyph:'風水',name:'풍수지리 상담',desc:'집·사업장의 방향과 공간 배치 분석',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
@@ -264,12 +269,15 @@ document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(+b.datase
 $('toInfo').onclick=()=>{
  if(!selected){$('msg1').textContent='상품을 먼저 선택해 주세요.';return;}
  $('infoTitle').textContent=selected.name+' 접수 정보를 입력해 주세요';
- document.querySelectorAll('.extra').forEach(e=>e.classList.toggle('show',e.dataset.extra===selected.id));
+ const extraId=['jakmyeong','gammyeong','sangho'].includes(selected.id)?'jakmyeong':selected.id;
+ document.querySelectorAll('.extra').forEach(e=>e.classList.toggle('show',e.dataset.extra===extraId));
  show(2);
 };
 const requiredByProduct={
  gunghap:[['gRelation','관계 유형'],['gPartner','상대방 정보']],
- jakmyeong:[['jSurname','아이 성씨와 한자'],['jParents','부모 정보']],
+ jakmyeong:[['jType','작명 구분'],['jSurname','아이 성씨와 한자'],['jParents','부모 정보']],
+ gammyeong:[['jCurrent','기존 이름 한글·한자']],
+ sangho:[['jType','작명 구분']],
  taekil:[['tPurpose','택일 목적'],['tPeriod','가능한 기간']],
  pungsu:[['pTrack','상담 트랙'],['pPlace','주소 또는 동네']]
 };
@@ -282,7 +290,9 @@ function validateInfo(){
 $('toConsent').onclick=()=>{const e=validateInfo();if(e){$('msg2').textContent=e;return;}$('msg2').textContent='';show(3);};
 const extraFields={
  gunghap:[['gRelation','관계 유형'],['gStage','관계 기간·단계'],['gPartner','상대방 정보'],['gFriction','자주 부딪히는 지점']],
- jakmyeong:[['jSurname','아이 성씨와 한자'],['jSiblings','형제자매'],['jParents','부모 정보'],['jOptions','선택사항']],
+ jakmyeong:[['jType','작명 구분'],['jCurrent','기존 이름 한글·한자'],['jSurname','아이 성씨와 한자'],['jSiblings','형제자매'],['jParents','부모 정보'],['jOptions','선택사항']],
+ gammyeong:[['jCurrent','기존 이름 한글·한자'],['jOptions','선택사항']],
+ sangho:[['jType','작명 구분'],['jCurrent','기존 상호(있으면)'],['jOptions','업종·원하는 느낌 등 선택사항']],
  taekil:[['tPurpose','택일 목적'],['tPeriod','가능한 기간'],['tPeople','관련자 전원 정보'],['tConditions','피해야 할 날짜·조건']],
  pungsu:[['pTrack','상담 트랙'],['pPlace','주소 또는 동네'],['pShape','공간 형태·크기'],['pDirection','거실 창·출입구 방향'],['pPeople','거주자·대표자 전원 정보']]
 };
