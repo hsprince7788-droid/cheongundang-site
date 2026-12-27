@@ -94,7 +94,7 @@ textarea{min-height:104px;resize:vertical}
 
   <p class="kicker">상담 신청</p>
   <h1>신청은 홈페이지에서,<br><em>한 번에</em> 접수합니다</h1>
-  <p class="lede">순서는 <b>① 신청서 작성 → ② 카카오페이 결제</b>입니다. 입금자명과 결제 시각은 신청서에 기입해 주세요. 카카오 채널로 따로 보내지 않으셔도 됩니다. 신청서를 먼저 제출하신 뒤, 아래 결제 버튼으로 상품 금액을 결제해 주세요.</p>
+  <p class="lede">순서는 <b>① 카카오페이 결제 → ② 입금자명·결제 시각 입력 후 신청서 제출</b>입니다. 먼저 아래 결제 버튼으로 상품 금액을 결제하신 뒤, 신청서에 입금자명과 결제 시각을 기입해 제출해 주세요. 카카오 채널 채팅으로 따로 보내지 않으셔도 됩니다.</p>
 <div class="selected-notice" id="selectedNotice" hidden></div>
 
 
@@ -111,11 +111,11 @@ textarea{min-height:104px;resize:vertical}
     <div class="tally-actions"><a class="btn btn-ghost" id="tallyOpen" href="#" target="_blank" rel="noopener">신청 폼 새 창으로 열기</a></div>
   </section>
 
-  <!-- 결제 버튼은 신청서 아래: 신청 먼저, 결제 다음 -->
+  <!-- 결제 버튼: 결제 먼저, 신청서 제출 다음 -->
   <section class="panel" aria-label="결제 안내">
-    <h2>신청서를 제출하셨다면, 결제는 카카오페이로 합니다</h2>
-    <p class="sub" style="border:2px solid #c9a45c;padding:14px 16px;font-size:17px;line-height:1.7"><b>신청하신 상품과 같은 금액의 버튼 하나만</b> 눌러 주세요. 금액이 다르면 확인이 늦어집니다.<br>요약운세 <b>2,900원</b> · 이름 감명 <b>4,900원</b> · 단품(신생아·개명 작명·궁합·택일·풍수) <b>9,900원</b> · 심층 리포트 <b>15,000원</b> · 상호 작명 <b>29,000원</b></p>
-    <p class="sub">신청서를 제출하신 뒤 상품에 맞는 버튼을 눌러 결제해 주세요. 신청서에 기입해 주신 <b>입금자명과 결제 시각</b>으로 <b>평일 영업시간(오전 10시–오후 8시) 기준 평균 30분~1시간 이내</b> 입금을 확인한 뒤 제작을 시작합니다. 영업시간 외 결제는 다음 영업시간에 순서대로 확인합니다. 카카오 채널로 따로 보내지 않으셔도 됩니다. 잘못 결제하셨다면 카카오 채널로 입금자명과 결제 시각을 알려 주세요.</p>
+    <h2>먼저 카카오페이로 결제해 주세요</h2>
+    <p class="sub" style="border:2px solid #c9a45c;padding:14px 16px;font-size:17px;line-height:1.7"><b>신청하실 상품과 같은 금액의 버튼 하나만</b> 눌러 주세요. 금액이 다르면 확인이 늦어집니다.<br>요약운세 <b>2,900원</b> · 이름 감명 <b>4,900원</b> · 단품(신생아·개명 작명·궁합·택일·풍수) <b>9,900원</b> · 심층 리포트 <b>15,000원</b> · 상호 작명 <b>29,000원</b></p>
+    <p class="sub">상품에 맞는 버튼을 눌러 먼저 결제해 주세요. 결제 후 신청서에 기입해 주실 <b>입금자명과 결제 시각</b>으로 <b>평일 영업시간(오전 10시–오후 8시) 기준 평균 30분~1시간 이내</b> 입금을 확인한 뒤 제작을 시작합니다. 영업시간 외 결제는 다음 영업시간에 순서대로 확인합니다. 입금자명과 결제 시각은 신청서에만 입력해 주세요. 카카오 채널 채팅으로 따로 보내지 않으셔도 됩니다. 잘못 결제하신 경우에만 카카오 채널로 알려 주세요.</p>
     <div class="actions" style="flex-wrap:wrap;gap:10px">
       <a class="btn btn-gold" data-pay-product="summary" href="https://qr.kakaopay.com/Ej9ID9rF55aa02520" target="_blank" rel="noopener">요약운세 2,900원 결제</a>
       <a class="btn btn-gold" data-pay-product="gammyeong" href="https://qr.kakaopay.com/Ej9ID9rF599200461" target="_blank" rel="noopener">이름 감명 4,900원 결제</a>
@@ -124,7 +124,7 @@ textarea{min-height:104px;resize:vertical}
       <a class="btn btn-gold" data-pay-product="sangho" href="https://qr.kakaopay.com/Ej9ID9rF538a408346" target="_blank" rel="noopener">상호 작명 29,000원 결제</a>
     </div>
     <p class="sub" style="margin-top:18px">개명 작명 9,900원에는 <b>기존 이름 감명+개명 사유 정리문</b>이, 상호 작명 29,000원에는 <b>대표자 사주 궁합+로고 색상 오행 가이드+개업 택일 1회</b>가 포함됩니다. <b>개명을 신청하시면 기존 이름의 한글과 한자를 반드시 적어 주세요.</b></p>
-<p class="sub" style="margin-top:18px"><b>받는 방법</b> — 리포트는 <b>PDF 파일</b>로 보내드립니다. 신청서에서 <b>카카오톡 또는 이메일</b> 중 받으실 방법을 선택해 주세요. 발송 목표는 평일 1일 이내이며 풍수·작명은 최대 2일입니다.<br><b>상담 기간</b> — 요약운세·단품은 <b>리포트 발송 후 7일</b>, 심층 리포트는 <b>결제 확인 후 1개월</b>입니다. 만료일은 발송·결제 확인 시 안내합니다.</p>
+<p class="sub" style="margin-top:18px"><b>받는 방법</b> — 리포트는 <b>PDF 파일</b>로 보내드립니다. 신청서에 <b>PDF를 받으실 이메일 주소</b>를 적어 주시거나, <b>카카오 채널 1:1 채팅</b>으로 받으실 경우 채널 닉네임을 적어 주세요. 이메일 수령을 원하시면 신청서에 이메일 주소를 반드시 입력해 주세요. 발송 목표는 평일 1일 이내이며 풍수·작명은 최대 2일입니다.<br><b>풍수 평면도·사진</b> — 신청서에 첨부하지 마시고, <b>결제 후 카카오 채널 1:1 채팅으로 보내 주세요.</b> 신청서에는 주소·공간 형태·거주자 정보만 적어 주시면 됩니다.<br><b>상담 기간</b> — 요약운세·단품은 <b>리포트 발송 후 7일</b>, 심층 리포트는 <b>결제 확인 후 1개월</b>입니다. 만료일은 발송·결제 확인 시 안내합니다.</p>
 <p class="sub" style="margin-top:18px"><b>취소·환불 안내</b> — 리포트 제작을 시작하기 전에는 신청 취소와 전액 환불이 가능합니다. 개인 사주를 분석해 제작하는 정보 서비스 특성상 <b>제작이 시작된 뒤나 리포트가 발송된 뒤에는 단순 변심으로 인한 환불이 어렵습니다.</b> 입력 정보 오류로 잘못 제작된 경우나 약속한 기한 안에 발송되지 않은 경우에는 재제작·재발송 또는 환불로 처리합니다.</p>
   </section>
   <form id="applyForm" novalidate>
@@ -141,7 +141,7 @@ textarea{min-height:104px;resize:vertical}
       <p class="sub">모르는 항목은 추정하지 않습니다. 태어난 시간을 모르시면 “모름”을 선택해 주세요.</p>
       <div class="grid">
         <div class="field"><label for="name">이름 <span class="req">*</span></label><input id="name" autocomplete="name" placeholder="예: 홍길동"></div>
-        <div class="field"><label for="contact">연락받을 방법 <span class="req">*</span></label><input id="contact" placeholder="카카오 채널 닉네임 / 휴대폰 / 이메일 중 하나"><span class="hint">리포트 발송과 상담 안내에 사용합니다.</span></div>
+        <div class="field"><label for="contact">연락받을 방법 <span class="req">*</span></label><input id="contact" placeholder="PDF 받으실 이메일 주소 또는 카카오 채널 닉네임"><span class="hint">PDF 리포트를 받으실 이메일 주소를 적어 주세요. 카카오 채널 채팅으로 받으실 경우 채널 닉네임을 적어 주세요.</span></div>
         <div class="field"><label for="birth">생년월일 <span class="req">*</span></label><input id="birth" inputmode="numeric" placeholder="예: 1990-01-01"></div>
         <div class="field"><label for="birthTime">태어난 시간 <span class="req">*</span></label><input id="birthTime" placeholder="예: 오전 9시 30분 / 모름"></div>
         <div class="field"><label for="calendar">양력 / 음력 <span class="req">*</span></label><select id="calendar"><option value="">선택해 주세요</option><option>양력</option><option>음력</option><option>음력 윤달</option><option>모름</option></select></div>
@@ -161,14 +161,14 @@ textarea{min-height:104px;resize:vertical}
       </div>
 
       <div class="extra" data-extra="jakmyeong">
-        <h3>작명 추가 정보</h3><p class="sub">신생아·개명·상호 중 구분을 골라 주세요. 개명은 기존 이름의 한글과 한자가 반드시 필요합니다. 본관·항렬·피할 글자는 선택사항입니다.</p>
+        <h3>작명 추가 정보</h3><p class="sub">신생아·개명·상호 중 구분을 골라 주세요. 개명은 기존 이름의 한글과 한자가 반드시 필요합니다. 본관·항렬·피할 글자는 선택사항입니다.</p><p class="sub" style="border:2px solid #c9a45c;padding:14px 16px"><b>상호 작명(29,000원) 신청자 안내</b> — 부모님·형제자매 칸은 비워 두셔도 됩니다. 아래 선택사항 칸에 <b>개인/법인 구분 · 업종 · 원하는 분위기 · 피할 단어 · 개업 예정 시기 · 사업 지역 · 주요 고객</b>을 적어 주세요. 대표자 생년월일은 위 접수 정보에 적어 주시면 됩니다.</p>
         <div class="grid">
           <div class="field"><label for="jType">작명 구분 *</label><select id="jType"><option value="">선택해 주세요</option><option>신생아·자녀 작명</option><option>개명 작명 (기존 이름 감명 포함)</option><option>이름 감명 단독</option><option>상호 작명</option></select></div>
           <div class="field"><label for="jCurrent">기존 이름 한글·한자 (개명·감명 필수)</label><input id="jCurrent" placeholder="예: 홍길동 洪吉童"></div>
           <div class="field"><label for="jSurname">아이 성씨와 한자 *</label><input id="jSurname" placeholder="예: 홍 洪"></div>
           <div class="field"><label for="jSiblings">형제자매</label><input id="jSiblings" placeholder="없으면 없음 / 있으면 이름과 생년월일"></div>
           <div class="field full"><label for="jParents">부모 정보 *</label><textarea id="jParents" placeholder="아버지 이름·생년월일·태어난 시간·양력/음력&#10;어머니 이름·생년월일·태어난 시간·양력/음력"></textarea></div>
-          <div class="field full"><label for="jOptions">선택사항</label><textarea id="jOptions" placeholder="본관 / 항렬 / 피하고 싶은 이름·글자 / 원하는 이름 느낌"></textarea></div>
+          <div class="field full"><label for="jOptions">선택사항</label><textarea id="jOptions" placeholder="신생아·개명: 본관 / 항렬 / 피할 글자 / 원하는 느낌&#10;상호 작명: 개인·법인 구분 / 업종 / 원하는 분위기 / 피할 단어 / 개업 예정 시기 / 사업 지역 / 주요 고객"></textarea></div>
         </div>
       </div>
 
@@ -190,7 +190,7 @@ textarea{min-height:104px;resize:vertical}
           <div class="field"><label for="pShape">공간 형태·크기</label><input id="pShape" placeholder="예: 아파트 32평, 방 3개"></div>
           <div class="field"><label for="pDirection">거실 창·출입구 방향</label><input id="pDirection" placeholder="예: 거실 창 남향 / 모름"></div>
           <div class="field full"><label for="pPeople">거주자·대표자 전원 정보</label><textarea id="pPeople" placeholder="이름 / 생년월일 / 태어난 시간 / 양력·음력 / 성별 (인원만큼 줄을 나눠 적어 주세요)"></textarea></div>
-          <div class="field full"><label for="pFiles">평면도·사진</label><input id="pFiles" type="file" accept="image/*,.pdf" multiple><span class="hint">평면도나 사진이 있으면 준비해 주세요.</span></div>
+          <div class="field full"><label for="pFiles">평면도·사진</label><input id="pFiles" type="file" accept="image/*,.pdf" multiple><span class="hint">신청서에 첨부하지 마세요. 결제 후 카카오 채널 1:1 채팅으로 평면도·사진을 보내 주세요.</span></div>
         </div>
       </div>
 
@@ -224,15 +224,15 @@ textarea{min-height:104px;resize:vertical}
 
     <section class="panel hidden" id="panel4">
       <h2>결제와 접수 마무리</h2>
-      <p class="sub">아래 접수 내용을 복사해 보관하신 뒤 결제해 주세요. 신청서에 기입해 주신 입금자명과 결제 시각으로 확인한 뒤 제작을 시작합니다. 카카오 채널로 따로 보내지 않으셔도 됩니다.</p>
+      <p class="sub">먼저 카카오페이로 결제하신 뒤, 입금자명과 결제 시각을 입력해 신청서를 제출해 주세요. 신청서에 기입해 주신 입금자명과 결제 시각으로 확인한 뒤 제작을 시작합니다. 카카오 채널 채팅으로 따로 보내지 않으셔도 됩니다.</p>
       <div class="paybox">
         <div class="label" id="payProduct">선택 상품</div>
         <div class="amount" id="payAmount">-</div>
         <p id="payPeriod"></p>
       </div>
       <div class="grid" style="margin-bottom:22px">
-        <div class="field"><label for="depositor">입금자명</label><input id="depositor" placeholder="결제하실 이름"></div>
-        <div class="field"><label for="payTime">결제 시각</label><input id="payTime" placeholder="결제 후 예: 오늘 오후 2시 30분"></div>
+        <div class="field"><label for="depositor">입금자명</label><input id="depositor" placeholder="결제하신 이름"></div>
+        <div class="field"><label for="payTime">결제 시각</label><input id="payTime" placeholder="예: 오늘 오후 2시 30분"></div>
       </div>
       <div class="summary" id="summary" aria-live="polite"></div>
       <div class="actions">
@@ -242,7 +242,7 @@ textarea{min-height:104px;resize:vertical}
         <a class="btn btn-ghost" href="https://pf.kakao.com/_vBxcDX" target="_blank" rel="noopener">카카오 채널 상담</a>
       </div>
       <p class="msg" id="msg4" role="status"></p>
-      <p class="note">상담 시간은 평일 오전 10시–오후 8시입니다. 결제 확인 전에는 제작을 시작하지 않으며, 상담 기간은 요약운세·단품은 리포트 발송 후 7일, 심층 리포트는 결제 확인 후 1개월이며 만료일은 발송·결제 확인 시 안내합니다. 리포트는 PDF로 카카오톡 또는 이메일 중 선택하신 방법으로 보내드립니다.</p>
+      <p class="note">상담 시간은 평일 오전 10시–오후 8시입니다. 결제 확인 전에는 제작을 시작하지 않으며, 상담 기간은 요약운세·단품은 리포트 발송 후 7일, 심층 리포트는 결제 확인 후 1개월이며 만료일은 발송·결제 확인 시 안내합니다. 리포트는 PDF로 신청서에 적어 주신 이메일 주소 또는 카카오 채널 1:1 채팅으로 보내드립니다. 풍수 평면도·사진은 결제 후 카카오 채널 채팅으로 보내 주세요.</p>
     </section>
   </form>
   <p class="note" id="applyNotice">신청 내용은 신청서를 통해 접수됩니다. 입금자명과 결제 시각은 신청서에 기입해 주세요.</p>
@@ -282,7 +282,7 @@ function highlightSelected(){
  });
  const notice=$('selectedNotice');
  notice.hidden=false;
- notice.innerHTML='<b>선택하신 상품: '+selected.name+' · '+won(selected.price)+'</b><br>'+selected.period+' · 리포트는 PDF로 카카오톡 또는 이메일 중 선택하신 방법으로 보내드립니다.<br>신청서에서도 같은 상품을 선택해 주세요. 결제는 아래 버튼 중 <b>강조 표시된 '+won(selected.price)+' 버튼</b>으로 해 주세요.';
+ notice.innerHTML='<b>선택하신 상품: '+selected.name+' · '+won(selected.price)+'</b><br>'+selected.period+' · 리포트는 PDF로 신청서에 적어 주신 이메일 주소 또는 카카오 채널 1:1 채팅으로 보내드립니다.<br>순서는 <b>① 아래 강조 표시된 '+won(selected.price)+' 버튼으로 먼저 결제 → ② 입금자명·결제 시각 입력 후 신청서 제출</b>입니다. 신청서에서도 같은 상품을 선택해 주세요.';
  document.querySelectorAll('.product').forEach(x=>x.classList.toggle('sel',x.dataset.id===selected.id));
 }
 (function initFromQuery(){
