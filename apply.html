@@ -92,16 +92,6 @@ textarea{min-height:104px;resize:vertical}
   <h1>신청은 홈페이지에서,<br><em>한 번에</em> 접수합니다</h1>
   <p class="lede">순서는 <b>① 신청서 작성 → ② 카카오페이 결제 → ③ 카카오 채널로 입금자명·결제 시각 전송</b>입니다. 신청서를 먼저 제출하신 뒤, 아래 결제 버튼으로 상품 금액을 결제해 주세요.</p>
 
-  <section class="panel" aria-label="결제 안내">
-    <h2>결제는 카카오페이로 합니다</h2>
-    <p class="sub">신청서를 제출하신 뒤 상품에 맞는 버튼을 눌러 결제해 주세요. 결제 후 카카오 채널 채팅으로 <b>입금자명과 결제 시각</b>을 보내 주시면 확인 후 제작을 시작합니다.</p>
-    <div class="actions" style="flex-wrap:wrap;gap:10px">
-      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF55aa02520" target="_blank" rel="noopener">요약운세 2,900원 결제</a>
-      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF5135608487" target="_blank" rel="noopener">단품 9,900원 결제 (신생아·개명 작명·궁합·택일·풍수)</a>
-      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF51d4c04052" target="_blank" rel="noopener">심층 리포트 15,000원 결제</a>
-    </div>
-    <p class="sub" style="margin-top:18px">작명은 <b>신생아 작명 9,900원 · 개명 작명 9,900원(기존 이름 감명+개명 사유 정리문 포함) · 이름 감명 단독 4,900원 · 상호 작명 29,000원(대표자 사주 궁합+로고 색상 오행 가이드+개업 택일 1회 포함)</b>입니다. 이름 감명 <a href="https://qr.kakaopay.com/Ej9ID9rF599200461">4,900원 결제</a> · 상호 작명 <a href="https://qr.kakaopay.com/Ej9ID9rF538a408346">29,000원 결제</a> <b>개명을 신청하시면 기존 이름의 한글과 한자를 반드시 적어 주세요.</b></p>
-  </section>
 
   <nav class="steps" aria-label="신청 단계">
     <div class="step on" data-step="1"><b>1단계</b>상품 선택</div>
@@ -116,6 +106,17 @@ textarea{min-height:104px;resize:vertical}
     <div class="tally-actions"><a class="btn btn-ghost" id="tallyOpen" href="#" target="_blank" rel="noopener">신청 폼 새 창으로 열기</a></div>
   </section>
 
+  <!-- 결제 버튼은 신청서 아래: 신청 먼저, 결제 다음 -->
+  <section class="panel" aria-label="결제 안내">
+    <h2>신청서를 제출하셨다면, 결제는 카카오페이로 합니다</h2>
+    <p class="sub">신청서를 제출하신 뒤 상품에 맞는 버튼을 눌러 결제해 주세요. 결제 후 카카오 채널 채팅으로 <b>입금자명과 결제 시각</b>을 보내 주시면 확인 후 제작을 시작합니다.</p>
+    <div class="actions" style="flex-wrap:wrap;gap:10px">
+      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF55aa02520" target="_blank" rel="noopener">요약운세 2,900원 결제</a>
+      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF5135608487" target="_blank" rel="noopener">단품 9,900원 결제 (신생아·개명 작명·궁합·택일·풍수)</a>
+      <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF51d4c04052" target="_blank" rel="noopener">심층 리포트 15,000원 결제</a>
+    </div>
+    <p class="sub" style="margin-top:18px">작명은 <b>신생아 작명 9,900원 · 개명 작명 9,900원(기존 이름 감명+개명 사유 정리문 포함) · 이름 감명 단독 4,900원 · 상호 작명 29,000원(대표자 사주 궁합+로고 색상 오행 가이드+개업 택일 1회 포함)</b>입니다. 이름 감명 <a href="https://qr.kakaopay.com/Ej9ID9rF599200461">4,900원 결제</a> · 상호 작명 <a href="https://qr.kakaopay.com/Ej9ID9rF538a408346">29,000원 결제</a> <b>개명을 신청하시면 기존 이름의 한글과 한자를 반드시 적어 주세요.</b></p>
+  </section>
   <form id="applyForm" novalidate>
     <section class="panel" id="panel1">
       <h2>어떤 상담을 신청하시겠습니까?</h2>
@@ -243,8 +244,8 @@ const TALLY_FORM_URL="https://tally.so/r/laRvxB";
 const PRODUCTS=[
  {id:'summary',glyph:'要約',name:'요약운세',desc:'원국표·오행·십성 분석과 채팅 상담',price:2900,period:'결제 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF55aa02520'},
  {id:'jakmyeong',glyph:'作名',name:'신생아·개명 작명',desc:'후보 5개 · 개명은 기존 이름 감명+개명 사유 정리문 포함',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
- {id:'gammyeong',glyph:'感名',name:'이름 감명 단독',desc:'기존 이름 한글·한자 뜻풀이와 사주 오행 진단',price:4900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://pf.kakao.com/_vBxcDX'},
- {id:'sangho',glyph:'商號',name:'상호 작명',desc:'후보 5개 + 대표자 사주 궁합 + 로고 색상 오행 가이드 + 개업 택일 1회',price:29000,period:'리포트 발송 후 7일 채팅 상담',pay:'https://pf.kakao.com/_vBxcDX'},
+ {id:'gammyeong',glyph:'感名',name:'이름 감명 단독',desc:'기존 이름 한글·한자 뜻풀이와 사주 오행 진단',price:4900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF599200461'},
+ {id:'sangho',glyph:'商號',name:'상호 작명',desc:'후보 5개 + 대표자 사주 궁합 + 로고 색상 오행 가이드 + 개업 택일 1회',price:29000,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF538a408346'},
  {id:'gunghap',glyph:'宮合',name:'궁합 상담',desc:'두 사람의 구조와 관계 운영 매뉴얼',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
  {id:'taekil',glyph:'擇日',name:'택일 상담',desc:'가족 전원 사주와 손 없는 날 후보 비교',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
  {id:'pungsu',glyph:'風水',name:'풍수지리 상담',desc:'집·사업장의 방향과 공간 배치 분석',price:9900,period:'리포트 발송 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF5135608487'},
