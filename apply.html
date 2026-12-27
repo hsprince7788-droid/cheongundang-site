@@ -90,7 +90,7 @@ textarea{min-height:104px;resize:vertical}
 
   <p class="kicker">상담 신청</p>
   <h1>신청은 홈페이지에서,<br><em>한 번에</em> 접수합니다</h1>
-  <p class="lede">순서는 <b>① 신청서 작성 → ② 카카오페이 결제 → ③ 카카오 채널로 입금자명·결제 시각 전송</b>입니다. 신청서를 먼저 제출하신 뒤, 아래 결제 버튼으로 상품 금액을 결제해 주세요.</p>
+  <p class="lede">순서는 <b>① 신청서 작성 → ② 카카오페이 결제</b>입니다. 입금자명과 결제 시각은 신청서에 기입해 주세요. 카카오 채널로 따로 보내지 않으셔도 됩니다. 신청서를 먼저 제출하신 뒤, 아래 결제 버튼으로 상품 금액을 결제해 주세요.</p>
 
 
   <nav class="steps" aria-label="신청 단계">
@@ -100,7 +100,7 @@ textarea{min-height:104px;resize:vertical}
     <div class="step" data-step="4"><b>4단계</b>결제 안내</div>
   </nav>
 
-  <!-- Tally 공개 폼 URL이 확정되면 아래 스크립트의 TALLY_FORM_URL 한 곳만 채우면 이 영역에 폼이 임베드됩니다. -->
+  <!-- 신청 폼 임베드 영역 -->
   <section class="tally-embed hidden" id="tallyEmbed" aria-label="상담 신청 폼">
     <iframe id="tallyFrame" title="청운당 사주명리 상담 신청 폼" loading="lazy"></iframe>
     <div class="tally-actions"><a class="btn btn-ghost" id="tallyOpen" href="#" target="_blank" rel="noopener">신청 폼 새 창으로 열기</a></div>
@@ -109,7 +109,7 @@ textarea{min-height:104px;resize:vertical}
   <!-- 결제 버튼은 신청서 아래: 신청 먼저, 결제 다음 -->
   <section class="panel" aria-label="결제 안내">
     <h2>신청서를 제출하셨다면, 결제는 카카오페이로 합니다</h2>
-    <p class="sub">신청서를 제출하신 뒤 상품에 맞는 버튼을 눌러 결제해 주세요. 결제 후 카카오 채널 채팅으로 <b>입금자명과 결제 시각</b>을 보내 주시면 확인 후 제작을 시작합니다.</p>
+    <p class="sub">신청서를 제출하신 뒤 상품에 맞는 버튼을 눌러 결제해 주세요. 신청서에 기입해 주신 <b>입금자명과 결제 시각</b>으로 확인한 뒤 제작을 시작합니다. 카카오 채널로 따로 보내지 않으셔도 됩니다.</p>
     <div class="actions" style="flex-wrap:wrap;gap:10px">
       <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF55aa02520" target="_blank" rel="noopener">요약운세 2,900원 결제</a>
       <a class="btn btn-gold" href="https://qr.kakaopay.com/Ej9ID9rF5135608487" target="_blank" rel="noopener">단품 9,900원 결제 (신생아·개명 작명·궁합·택일·풍수)</a>
@@ -180,7 +180,7 @@ textarea{min-height:104px;resize:vertical}
           <div class="field"><label for="pShape">공간 형태·크기</label><input id="pShape" placeholder="예: 아파트 32평, 방 3개"></div>
           <div class="field"><label for="pDirection">거실 창·출입구 방향</label><input id="pDirection" placeholder="예: 거실 창 남향 / 모름"></div>
           <div class="field full"><label for="pPeople">거주자·대표자 전원 정보</label><textarea id="pPeople" placeholder="이름 / 생년월일 / 태어난 시간 / 양력·음력 / 성별 (인원만큼 줄을 나눠 적어 주세요)"></textarea></div>
-          <div class="field full"><label for="pFiles">평면도·사진</label><input id="pFiles" type="file" accept="image/*,.pdf" multiple><span class="hint">프로토타입에서는 파일이 전송되지 않습니다. 실제 접수 연결 후 업로드됩니다.</span></div>
+          <div class="field full"><label for="pFiles">평면도·사진</label><input id="pFiles" type="file" accept="image/*,.pdf" multiple><span class="hint">평면도나 사진이 있으면 준비해 주세요.</span></div>
         </div>
       </div>
 
@@ -214,7 +214,7 @@ textarea{min-height:104px;resize:vertical}
 
     <section class="panel hidden" id="panel4">
       <h2>결제와 접수 마무리</h2>
-      <p class="sub">아래 접수 내용을 복사해 보관하신 뒤 결제해 주세요. 결제 후 카카오 채널에 접수 내용과 입금자명·결제 시각을 보내 주시면 확인 후 제작을 시작합니다.</p>
+      <p class="sub">아래 접수 내용을 복사해 보관하신 뒤 결제해 주세요. 신청서에 기입해 주신 입금자명과 결제 시각으로 확인한 뒤 제작을 시작합니다. 카카오 채널로 따로 보내지 않으셔도 됩니다.</p>
       <div class="paybox">
         <div class="label" id="payProduct">선택 상품</div>
         <div class="amount" id="payAmount">-</div>
@@ -229,17 +229,16 @@ textarea{min-height:104px;resize:vertical}
         <button class="btn btn-ghost" type="button" data-back="3">이전</button>
         <button class="btn btn-ghost" type="button" id="copyBtn">접수 내용 복사하기</button>
         <a class="btn btn-gold" id="payLink" href="#" target="_blank" rel="noopener">카카오페이로 결제하기</a>
-        <a class="btn btn-ghost" href="https://pf.kakao.com/_vBxcDX" target="_blank" rel="noopener">카카오 채널로 보내기</a>
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_vBxcDX" target="_blank" rel="noopener">카카오 채널 상담</a>
       </div>
       <p class="msg" id="msg4" role="status"></p>
       <p class="note">상담 시간은 평일 오전 10시–오후 8시입니다. 결제 확인 전에는 제작을 시작하지 않으며, 상담 기간 만료일은 결제·발송 확인 시 안내합니다.</p>
     </section>
   </form>
-  <p class="note" id="prototypeNotice">로컬 프로토타입입니다. Tally 공개 폼 URL이 연결되기 전에는 입력 내용이 자동으로 저장되지 않습니다.</p>
+  <p class="note" id="applyNotice">신청 내용은 신청서를 통해 접수됩니다. 입금자명과 결제 시각은 신청서에 기입해 주세요.</p>
 </main>
 <script>
-// 공개 URL 확정 후 이 한 곳만 채우세요. 예: "https://tally.so/r/xxxxxx"
-// 비어 있으면 아래 로컬 프로토타입 폼과 안내가 그대로 보입니다.
+// 신청 폼 주소입니다. 주소가 바뀌면 이 한 곳만 수정하세요.
 const TALLY_FORM_URL="https://tally.so/r/laRvxB";
 const PRODUCTS=[
  {id:'summary',glyph:'要約',name:'요약운세',desc:'원국표·오행·십성 분석과 채팅 상담',price:2900,period:'결제 후 7일 채팅 상담',pay:'https://qr.kakaopay.com/Ej9ID9rF55aa02520'},
@@ -350,7 +349,7 @@ $('copyBtn').onclick=async()=>{
  $('tallyEmbed').classList.remove('hidden');
  $('applyForm').classList.add('hidden');
  document.querySelector('.steps').classList.add('hidden');
- $('prototypeNotice').textContent='신청 내용은 Tally를 통해 접수됩니다. 결제 후 입금자명과 결제 시각을 함께 남겨 주세요.';
+ $('applyNotice').textContent='신청 내용은 신청서를 통해 접수됩니다. 입금자명과 결제 시각은 신청서에 기입해 주세요. 카카오 채널로 따로 보내지 않으셔도 됩니다.';
 })();
 </script>
 </body>
