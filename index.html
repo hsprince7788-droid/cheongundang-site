@@ -475,6 +475,20 @@
     .hero-lede{font-size:16px}
     .sec-lede,.featured .desc,.free .desc{font-size:15.5px}
   }
+
+.hero-brandline{color:#e8c987;font-weight:700;letter-spacing:.02em;margin:10px 0 0}
+.hero-summary{max-width:680px;margin:18px auto 0;padding:16px 18px;border:1px solid rgba(201,164,92,.55);background:rgba(0,0,0,.35);line-height:1.7}
+.hero-summary b{color:#e8c987}
+.price-ladder{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto 0;max-width:760px}
+.price-ladder span{border:1px solid rgba(201,164,92,.45);padding:7px 10px;border-radius:999px;font-size:14px}
+.funnel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.funnel-card{border:1px solid rgba(201,164,92,.4);padding:18px;line-height:1.7}
+.funnel-card mark{background:#ffe58a;color:#111;padding:0 3px}
+.toc10{columns:2;column-gap:28px;line-height:2}
+@media(max-width:640px){.toc10{columns:1}.hero-summary{font-size:15px}}
+.legal-links{margin-top:12px;line-height:1.9}
+.quick-form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.quick-form input,.quick-form select{padding:12px;border:1px solid rgba(201,164,92,.5);background:#111;color:#fff;min-height:44px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q35S5VTVDP"></script>
@@ -497,16 +511,14 @@
         <div class="seal-text"><span>사주명리</span><span class="seal-dot" aria-hidden="true"></span><span>상담실</span></div>
       </div>
       <div class="hanja">靑雲堂</div>
-      <div class="brand">청운당 사주명리</div>
+      <div class="brand">청운당 사주명리</div><p class="hero-brandline">청운당 사주명리 · 수원 · 대표 서환서 · 사업자등록번호 405-06-30467</p>
       <div class="rule"></div>
-      <p class="hero-lede">
-        그 사람 마음부터 이사 날짜, 아이 이름과 개명·사업체 상호, 집의 풍수까지 — 삶의 방향을 묻는 자리입니다.
-        청운당의 <strong>청운 선생이 명(命)의 구조를 직접 읽고, 모든 해석에 근거를 밝혀</strong> 풀이합니다.
-        사주 하나로 끝나지 않고 궁합·작명·택일·풍수까지 한자리에서 살펴봅니다.
-      </p>
+      <p class="hero-lede"><strong>2027년, 어느 달에 움직일까요?</strong><br>이직·이사·계약·연애의 결정 시점을 월별 흐름으로 읽어 드립니다.</p>
+      <div class="hero-summary"><b>2027 신년운세 핵심 요약</b> — 원국과 대운 위에 2027 세운을 겹쳐, 움직일 달과 준비할 달을 나눕니다. 요약운세 <b>2,900원</b>부터, 심층 리포트 26쪽 <b>15,000원</b>. 리포트는 이메일 PDF로 보내고 카톡으로 안내하며, 발송 후 상담 기간이 포함됩니다.</div>
+      <div class="price-ladder" aria-label="가격 사다리"><span>무료 미리보기 0원</span><span>요약 2,900원</span><span>이름 감명 4,900원</span><span>단품 9,900원</span><span>심층 15,000원</span><span>상호 작명 29,000원</span></div>
       <div class="hero-cta">
         <a class="btn btn-gold" href="preview.html">무료 미리보기</a>
-        <a class="btn btn-ghost" href="#products">상담과 가격 먼저 보기</a>
+        <a class="btn btn-ghost" href="apply.html">신청하기</a>
         <a class="btn btn-ghost" href="gift.html">2027 신년운세 선물하기</a>
       </div>
       <p class="hero-note">처음이시면 <b>무료 미리보기에서 원국표와 오행 분포</b>부터 확인해 보세요. 입력 정보는 저장되지 않습니다.<br>모든 상담 가격은 결제 전에 공개합니다 · 평일 <b>오전 10시 – 오후 8시</b> 1:1 채팅 상담</p>
@@ -534,6 +546,35 @@
   </div>
 </div>
 
+
+
+<!-- ============ FUNNEL: 입력→샘플→목차→FAQ ============ -->
+<section id="newyear-funnel">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">2027 신년운세</div>
+    <h2>먼저 입력하고, <em>샘플로 확인</em>하세요</h2>
+    <p class="sec-lede">무료 미리보기는 브라우저 안에서만 계산하고 서버로 전송·저장하지 않습니다. 작명·궁합·택일·풍수 포함 12종 라인업과 실제 카카오톡 상담 채널을 운영합니다.</p></div>
+    <form class="quick-form" action="preview.html" method="get">
+      <input type="date" name="birth" aria-label="생년월일" required>
+      <select name="calendar" aria-label="양력 음력"><option value="solar">양력</option><option value="lunar">음력</option></select>
+      <input type="time" name="time" aria-label="태어난 시간">
+      <button class="btn btn-gold" type="submit">무료 미리보기 시작</button>
+    </form>
+    <div class="funnel-grid">
+      <article class="funnel-card"><h3>샘플 1 · 월별 흐름</h3><p>“<mark>3월은 준비한 일을 꺼내기 좋은 달</mark>이고, 7월은 계약 조건을 다시 확인해야 하는 달입니다.”</p><p>움직일 달과 기다릴 달을 그래프와 문장으로 함께 보여 드립니다.</p></article>
+      <article class="funnel-card"><h3>샘플 2 · 결정 처방</h3><p>“<mark>이직 제안이 오면 연봉보다 역할 범위를 먼저 확인하세요.</mark>”</p><p>해석에서 멈추지 않고 실제 선택에 쓸 처방으로 정리합니다.</p></article>
+    </div>
+    <h3 style="margin-top:28px">심층 리포트 10부 목차</h3>
+    <ol class="toc10"><li>원국표와 일주</li><li>오행 분포</li><li>십성 배치</li><li>용신 판단</li><li>대운 곡선</li><li>2027 세운</li><li>월별 흐름 1~12월</li><li>직업·재물</li><li>관계·건강 방향</li><li>실행 처방과 상담 안내</li></ol>
+    <h3 style="margin-top:28px">자주 묻는 질문</h3>
+    <div class="funnel-grid">
+      <article class="funnel-card"><h3>어떻게 받나요?</h3><p>이메일 PDF 발송 + 카카오톡 안내로 전달합니다. 발송 목표는 평일 1일 이내, 풍수·작명은 최대 2일입니다.</p></article>
+      <article class="funnel-card"><h3>받고 나서 물어볼 수 있나요?</h3><p>요약·단품은 발송 후 7일, 심층은 결제 확인 후 1개월 상담 기간이 포함됩니다.</p></article>
+      <article class="funnel-card"><h3>태어난 시간을 모르면요?</h3><p>모름으로 신청하실 수 있습니다. 추정하지 않고 시간 없이 읽을 수 있는 범위와 한계를 밝혀 드립니다.</p></article>
+      <article class="funnel-card"><h3>환불은 어떻게 되나요?</h3><p>제작 시작 전 전액 환불, 시작 후·발송 후 단순 변심은 불가합니다. 자세한 내용은 환불·청약철회 규정을 확인해 주세요.</p></article>
+    </div>
+  </div>
+</section>
 
 <!-- ============ SAMPLE PREVIEW (전면 배치) ============ -->
 <section class="sample-preview" id="sample-preview">
@@ -1244,7 +1285,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="f-brand">靑雲堂 · 청운당 사주명리</div>
+    <div class="f-brand">靑雲堂 · 청운당 사주명리 · 수원 · 대표 서환서</div>
     <p class="f-sub">
       카카오 채널 <a href="https://pf.kakao.com/_vBxcDX" target="_blank" rel="noopener">청운당 사주명리</a> · 평일 오전 10시 – 오후 8시 1:1 채팅<br>
       모든 해석에는 근거를 밝히며, 건강과 투자는 단정하지 않습니다.
@@ -1254,7 +1295,7 @@
       <b>주소</b> 경기도 수원시 팔달구 팔달문로153번길 8, 202-2호(우만동)<br>
       <b>사업자등록번호</b> 405-06-30467<span class="sep">|</span><b>통신판매업 신고번호</b> 신고 처리 중<br>
       <b>대표 연락처</b> 카카오 채널 <a href="https://pf.kakao.com/_vBxcDX" target="_blank" rel="noopener">청운당 사주명리</a><span class="sep">|</span><b>이메일</b> <a href="mailto:hsprince7788@gmail.com">hsprince7788@gmail.com</a><span class="sep">|</span><a href="privacy.html">개인정보처리방침</a>
-    </address>
+    </address><nav class="legal-links" aria-label="법적 문서"><a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="refund.html">환불·청약철회 규정</a> · <a href="ai-notice.html">개인정보 위탁·AI 생성 고지</a></nav>
   </div>
 </footer>
 
